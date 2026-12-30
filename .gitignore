@@ -1,0 +1,44 @@
+# Secrets, credentials, and environment files
+.env
+.env.*
+*token*
+*secret*
+*oauth*
+mcp_config.json
+mcp_oauth_tokens.json
+*.pem
+*.key
+
+# Rendered media and audio processing artifacts
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.aac
+*.flac
+cleaned/
+out/
+render/
+renders/
+dist/
+build/
+
+# Python virtual environments & caches
+.venv*/
+venv/
+__pycache__/
+*.pyc
+
+# Node & tool caches
+node_modules/
+.cache/
+tmp/
+temp/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

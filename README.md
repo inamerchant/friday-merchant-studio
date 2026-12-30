@@ -9,6 +9,12 @@ An agent skill for creating zero-footage, audio-synced 9:16 viral motion graphic
 - **Smart Tool Routing:** Routes prompt-only motion graphics to HyperFrames/Remotion, raw video/timeline edits to ChatCut Desktop, and Reels covers/thumbnails to Canva.
 - **Optional Gemini API CLI Support:** Supports `gemini-api` for natural Hindi/English TTS, background music beds, custom images, and word-level transcription when authenticated.
 
+## Demo Preview
+
+Rendered in `editorial-red` mode (`9:16` vertical motion graphics, high-contrast B&W cutouts, and beat-synced kinetic typography):
+
+![Editorial Red Demo Preview](./assets/demo-editorial-red.gif)
+
 ## 3 Signature Visual Modes
 
 | Mode | Best For | Look & Motion |

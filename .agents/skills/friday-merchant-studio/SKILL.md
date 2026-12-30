@@ -1,9 +1,13 @@
 ---
 name: friday-merchant-studio
-description: Create zero-footage viral motion graphics videos in 3 signature styles (editorial-red, kinetic-captions, poetic-hindi) with mandatory AI audio noise removal and synced captions using Remotion or HyperFrames.
+description: Create viral motion graphics videos in 4 signature styles (editorial-red, kinetic-captions, poetic-hindi, apple-ui-viral) with Step 0 auto-research, beat-sheet planning, mandatory AI audio noise removal, strict motion physics, and editable config/ChatCut export using Remotion or HyperFrames.
 ---
 
-# Viral Motion Video Rules
+# Viral Motion Video Rules (v2.0)
+
+## Step 0: Pre-Production Research & Viral Beat Sheet (MANDATORY — RUN FIRST)
+- **Smart Auto-Research:** If the topic is informational, science, tech, business, or news, ALWAYS run `tavily_search` / `tavily_research` first to pull 3–5 verified facts/numbers before scripting. If the video is purely personal (shayari, photo recap, or a locked user script), skip web search to save quota.
+- **Viral Beat Sheet First:** Before coding, plan a tight beat sheet: **0–2.5s Scroll-Stop Hook** → **Visual Metaphor / UI Card Beats (every 1.0–1.5s)** → **Climax** → **Clear CTA/Outro**.
 
 ## Tool Routing Rules
 - **Zero-footage motion graphics** (prompt + script only, no raw clips): Use **HyperFrames** or **Remotion** with `pexafy` stock photos, `rembg` cutouts, and `Pillow` grading.
@@ -46,7 +50,19 @@ When `gemini-api` is authenticated (`gemini-api auth login`), use these optional
 - Visuals: Minimalist SVG line-art with `stroke-dashoffset` draw-on animations, thin crimson accent lines `#B8252F`, and subtle warm gold particle trails `#F2B84B`.
 - Dual Captions: Top-left italic Roman Hinglish subtitle with red keyword highlight + centered large Devanagari hero word (`Noto Serif Devanagari` / `Rozha One`) synced to audio beats.
 
-## 4. Output Standard
+### Mode D: `apple-ui-viral` (Floating UI + 3-Layer Depth + Hand-Drawn Marker Style)
+- **Palette:** Studio off-white `#F5F5F7` (subtle radial light), Jet Black `#111111`, Signature Crimson `#E63946`, Pure White `#FFFFFF` UI cards with soft drop shadows (`0 20px 50px rgba(0,0,0,0.12)`).
+- **3-Layer Depth Sandwich:**
+  - *Back:* Studio backdrop + giant bold condensed hero words (`Inter Black` / `Montserrat Black`) + minimal micro-accents (`+`, `×`, `✦`, thin red rings).
+  - *Middle:* Smooth anti-aliased subject cutout (`rembg`) overlapping the giant background text.
+  - *Front:* Slightly tilted (`-6deg` to `+6deg`) floating UI components — pill badges, animated red line-chart cards, mini timeline widgets, orbiting Reel cards, avatar clusters, and interactive comment/DM bars with live typing cursor + checkmark confirmation bubbles.
+- **Hand-Drawn Marker Overlays:** Animate organic red SVG marker circles, underlines, and curved arrows (`stroke-dashoffset`) around key punch words.
+
+## 4. Motion Physics & Manual Editability Rules (Applies to ALL Modes)
+- **Anti-Slideshow Rule:** ZERO static frames (>0.3s freeze is forbidden). Use full-bleed edge-to-edge visuals for photo/recap videos (no small dead boxes with 50% empty canvas), continuous subtle camera push-in (`1.0 → 1.06`), snappy spring physics (`stiffness: 260, damping: 16`), directional motion blur on whip/zoom transitions, and crisp SFX hits (UI pop, whoosh, marker scribble, keyboard typing, shutter click).
+- **Manual Editability:** Always save editable text, timings, and colors in a clean `config.json`, open live preview when requested, and support exporting/importing separate video, caption, music, and SFX tracks into **ChatCut Desktop** so the user can tweak anything manually.
+
+## 5. Output Standard
 - Default aspect ratio: 1080x1920 (9:16), 30fps or 60fps MP4.
 - Never use watermarked stock clips or generic slideshow fades. Render locally and verify audio sync before finishing.
 

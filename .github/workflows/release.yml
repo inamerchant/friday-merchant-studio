@@ -53,6 +53,9 @@ jobs:
           changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
           match = re.search(rf"## \[{re.escape(ver)}\].*?(?=\n## \[|\Z)", changelog, re.DOTALL)
           section = match.group(0).strip() if match else f"## [{ver}]\n\nSee CHANGELOG.md for details."
+          section = re.sub(r"\n+---\s*$", "", section).strip()
+          base = f"https://github.com/inamerchant/friday-merchant-studio/blob/v{ver}/"
+          section = re.sub(r"\]\(\./([^)]+)\)", lambda m: f"]({base}{m.group(1)})", section)
 
           footer = f"""
 

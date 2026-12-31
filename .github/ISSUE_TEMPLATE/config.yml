@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup Guide (All Platforms)
+    url: https://github.com/inamerchant/friday-merchant-studio/blob/main/docs/SETUP.md
+    about: Step-by-step setup for Claude Code, Antigravity, Codex, ChatGPT, Cursor, Windsurf, Gemini CLI & Copilot.
+  - name: Packages & Toolkits Inventory
+    url: https://github.com/inamerchant/friday-merchant-studio/blob/main/docs/PACKAGES.md
+    about: Check required binaries, npm packages, Python libraries, and optional MCP servers.

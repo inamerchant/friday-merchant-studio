@@ -1,84 +1,240 @@
-# Friday Merchant Studio (v3.1)
+<div align="center">
 
-**Visual Storytelling & Reference-Driven Studio** for creating high-retention 9:16 Reels, narrative films, and 2D/3D motion graphics with **100% free local CPU/WebGL rendering** (`@remotion/three` with `gl: "angle"`, **HyperFrames**, **CharAI**, `rembg`, and DeepFilterNet 48kHz `-14 LUFS` audio mastering).
+![Friday Merchant Studio Hero Banner](./assets/hero-banner.svg)
 
-Built for visual and emotional storytelling (`@mdcreativepx.in` · `@iamnmerchant` · `merchanox` · *The Merchant Mindset*), combining reference-link blueprint extraction, autonomous multi-source trend research, and a blocking Pre-Render QA Gate.
+# Friday Merchant Studio
 
----
+**Universal AI Agent Skill for Visual Storytelling, 9:16 Reels & 2D/3D Motion Graphics — 100% Free Local CPU/WebGL Rendering.**
 
-## What's New in v3.1
+[![Latest Release](https://img.shields.io/github/v/release/inamerchant/friday-merchant-studio?style=for-the-badge&color=C8102E&label=Release)](https://github.com/inamerchant/friday-merchant-studio/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/inamerchant/friday-merchant-studio/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/inamerchant/friday-merchant-studio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F2B84B?style=for-the-badge)](./LICENSE)
+[![Agent Skills Compatible](https://img.shields.io/badge/Agent_Skills-Compatible-111827?style=for-the-badge)](https://agentskills.io/specification)
+[![Cost: 100% Free Local](https://img.shields.io/badge/Local_Render-100%25_Free-15803D?style=for-the-badge)](./docs/PACKAGES.md)
+[![GitHub Stars](https://img.shields.io/github/stars/inamerchant/friday-merchant-studio?style=for-the-badge&color=1F2937)](https://github.com/inamerchant/friday-merchant-studio/stargazers)
 
-- **Format-First & Anti-Repetition Architecture:** Choose **one** dedicated format per story—never repeat the same dark-card template consecutively or mix conflicting visual styles.
-- **Link-to-Style-Blueprint Analyzer ([`scripts/analyze_url.py`](./.agents/skills/friday-merchant-studio/scripts/analyze_url.py)):** Uses `yt-dlp` + FFmpeg to temporarily download any Instagram Reel, YouTube video, or YouTube Short into `.tmp_ref/<style_name>/`, sample up to 15 keyframes every 1.2s plus cut-rhythm & audio-pacing metadata, write a permanent blueprint under `references/blueprints/<style_name>.md`, and **immediately delete `.tmp_ref/<style_name>/`** so zero MP4s remain on disk.
-- **`antigravity-motion-grammar` ([`references/blueprints/`](./.agents/skills/friday-merchant-studio/references/blueprints/antigravity-motion-grammar.md)):** Synthesized motion grammar from 3 analyzed Reels covering zero-gravity Z-depth & DOF, tactile paper/halftone mixed-media interrupts, 3 non-repetitive hook archetypes, and continuous micro-foley curves.
-- **Autonomous Step 0 Self-Research:** Combines **Tavily** (`tavily_search` / `tavily_research`) and **`gpt-researcher`** before every project to evaluate current storytelling trends and decide between **Instagram trending audio** (`--no-bgm` / SFX-only export) vs. **voiceover**.
-- **Roman Hinglish Subtitle Standard + Blocking Pre-Render QA Gate:** Defaults to clean Roman Hinglish captions (`<= 0.15s` sync tolerance), requiring 100% spelling/spacing proofreading, exact audio-caption sync verification, and 5-keyframe 9:16 safe-zone inspection before final MP4 export.
+**Works With:** `Claude Code` · `Antigravity` · `OpenAI Codex` · `ChatGPT` · `Cursor` · `Windsurf` · `Gemini CLI` · `GitHub Copilot` · `OpenCode` · `Cline / Roo Code`
 
----
+[**Quick Start**](#-quick-start) · [**Setup Guide**](./docs/SETUP.md) · [**All Packages**](./docs/PACKAGES.md) · [**Releases (`v1.0.0`)**](https://github.com/inamerchant/friday-merchant-studio/releases) · [**Changelog**](./CHANGELOG.md) · [**Demo Preview**](#-demo-preview)
 
-## 5 Core Reel Format Modes (+ 2D Cartoon Storytelling)
-
-| Mode | Best For | Visual & Audio Approach |
-| :--- | :--- | :--- |
-| **`beat-dump`** | Monthly recaps, travel/street series, golden-hour sets | 10–12 curated hero shots or muted Reel clips, 1.2–1.8s cuts, 3-split retro frames / 4-square grids, silent or SFX-only (`--no-bgm`) for Instagram trending audio. |
-| **`poetic-hinglish`** | Shayari, moody streets, sunsets, emotional storytelling | 2027 analog aesthetic: subtle 35mm film grain, letterbox framing, calm negative space, `Playfair Display` / `Cormorant Garamond` / thin typewriter fonts, Roman Hinglish captions, soft VO + minimal ambient underscore. Strictly NO neon particles or SaaS cards. |
-| **`raw-to-final`** | Photography editing flex & lighting breakdowns | 0–2s finished hero hook first, then unedited raw shot, gear/location BTS, and graded reveal with shutter/whoosh SFX. |
-| **`editorial-3d`** | Photography tips, myth-busting, tech/AI breakdowns | `@remotion/three` (`gl: "angle"`) 3D glass cards, tilted floating UI cards, hand-drawn red SVG markers, `rembg` 3-layer depth cutouts, and word-synced kinetic captions + punchy VO. |
-| **`scrapbook-recap`** | Year-end recaps, milestones, *"Photos I didn't post"* | Tactile paper/polaroid page-flip transitions, minimal date/location stamps, warm nostalgia, SFX-only or subtle bed ready for trending audio. |
-| **`charai`** *(Bonus 2D Mode)* | Parables, humorous skits, lip-sync explainers | Local Node-only 2D character animation & lip-sync via `CharAI`, exported to MP4 or transparent WebM/ProRes/PNG frames for HyperFrames/Remotion. |
+</div>
 
 ---
 
-## Connected Open-Source Toolkits (100% Free CPU / WebGL Stack)
+## Why Friday Merchant Studio?
 
-- **`motion-graphics-skills` (HyperFrames + GSAP + Three.js):** 64 specialist motion, kinetic typography, safe-zone, and 3D sequence skills for HyperFrames (`npx hyperframes`).
-- **`CharAI`:** Deterministic Node-only 2D character animation engine (`puppeteer-core` + Chrome/Edge + `ffmpeg`, zero GPU).
-- **`gpt-researcher` + Tavily:** Autonomous multi-source deep research powered by environment variables (`GEMINI_API_KEY` and `TAVILY_API_KEY`, with DuckDuckGo fallback).
-- **Audio & Image Pipeline:** `ffmpeg` + `deepFilter` (DeepFilterNet 48kHz mono WAV denoising + `-14 LUFS` loudness normalization), `rembg` (`onnxruntime`), `Pillow`, and **ChatCut Desktop** separated tracks + `config.json`.
-- **100% Free Local Render by Default:** Never calls paid Runway, Kling, or cloud video-generation APIs unless explicitly approved.
+Most AI video workflows either burn paid cloud credits or output repetitive, robotic slideshows with noisy audio and broken captions. **Friday Merchant Studio** turns your coding or chat agent into a disciplined, reference-driven visual storytelling director:
+
+- **Format-First, Anti-Repetition Architecture:** Choose **one** of **6 distinct story formats** per Reel so consecutive videos never look like the same recycled template.
+- **Link-to-Blueprint Analyzer (`scripts/analyze_url.py`):** Paste an Instagram Reel, YouTube video, or Short URL — it extracts keyframes and cut/audio pacing metadata into a permanent Markdown Style Blueprint, then **immediately deletes temporary video downloads**.
+- **Broadcast-Ready Local Audio:** Enforces `ffmpeg` 48kHz mono WAV conversion → **DeepFilterNet** denoising → **`-14 LUFS`** loudness normalization (or clean `--no-bgm` / SFX-only exports for Instagram trending audio).
+- **100% Free CPU / WebGL Rendering:** Built for laptops without dedicated GPUs using **Remotion** (`@remotion/three` with `gl: "angle"`), **HyperFrames**, **CharAI**, `rembg`, `Pillow`, and **ChatCut Desktop** multi-track exports. Never burns paid Runway, Kling, or cloud video credits unless you explicitly approve.
+- **Blocking Pre-Render QA Gate:** No video is marked complete until **100% caption proofreading**, **`<= 0.15s` audio-to-caption sync**, and **5-keyframe 9:16 safe-zone inspection** pass.
+
+---
+
+## Works Everywhere — Universal AI Agent Compatibility
+
+Because the studio follows the open [`SKILL.md`](https://agentskills.io/specification) + [`AGENTS.md`](./AGENTS.md) standard and ships a Claude plugin manifest ([`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json)), **every major AI assistant can run it**:
+
+| AI Platform / Agent | Support Status | Install / Load Method |
+| :--- | :---: | :--- |
+| **Claude Code** | Full Native | `npx skills add inamerchant/friday-merchant-studio` or plugin manifest (`.claude-plugin/plugin.json`) |
+| **Antigravity** | Full Native | `npx skills add inamerchant/friday-merchant-studio` (workspace `.agents/skills/` or global `~/.gemini/config/skills/`) |
+| **OpenAI Codex CLI** | Full Native | `npx skills add inamerchant/friday-merchant-studio` + auto-reads root [`AGENTS.md`](./AGENTS.md) |
+| **ChatGPT** *(Plus / Team / Custom GPTs / Projects)* | Full Guide + Zip | Upload `SKILL.md` + `references/blueprints/*.md` (or release `.zip`) as Project/GPT Knowledge — see [`docs/SETUP.md`](./docs/SETUP.md#chatgpt-projects--custom-gpts) |
+| **Cursor** | Full Native | `npx skills add inamerchant/friday-merchant-studio` or copy into `.cursor/rules/` |
+| **Windsurf** | Full Native | `npx skills add inamerchant/friday-merchant-studio` or copy into `.windsurf/rules/` |
+| **Gemini CLI** | Full Native | `npx skills add inamerchant/friday-merchant-studio` or copy into `~/.gemini/skills/` |
+| **GitHub Copilot** | Supported | Reads root [`AGENTS.md`](./AGENTS.md) or reference `SKILL.md` from `.github/copilot-instructions.md` |
+| **OpenCode / Cline / Roo Code / Goose** | Supported | Universal `SKILL.md` + `AGENTS.md` discovery |
+
+> Full copy-paste installation commands for every platform are in [**`docs/SETUP.md`**](./docs/SETUP.md).
 
 ---
 
 ## Demo Preview
 
-Rendered in `editorial-red` mode (`9:16` vertical motion graphics, high-contrast cutouts, and beat-synced kinetic typography):
-
-![Editorial Red Demo Preview](./assets/demo-editorial-red.gif)
+<table>
+  <tr>
+    <td align="center" width="340">
+      <img src="./assets/demo-editorial-red.gif" width="270" alt="Friday Merchant Studio editorial-red 9:16 demo preview" />
+      <br />
+      <sub><code>editorial-red</code> · 1080×1920 (9:16) · 8.0s preview GIF (943 KiB)</sub>
+    </td>
+    <td valign="top">
+      <h3>What You're Seeing</h3>
+      <p>High-contrast editorial motion graphics rendered locally using the <b>Friday Merchant Studio</b> pipeline — bold tight-tracked typography, B&amp;W subject cutouts with crimson rim accents, geometric framing, snappy spring entrances, and beat-synced pacing.</p>
+      <h4>End-to-End Guarantees</h4>
+      <ul>
+        <li><b>0–2s instant scroll-stop hook</b> (no slow logo intros)</li>
+        <li><b>Zero dead zones</b> (continuous subtle drift &amp; tight cuts)</li>
+        <li><b>Roman Hinglish subtitles</b> (prevents Devanagari font glitches)</li>
+        <li><b>Editable <code>config.json</code></b> + ChatCut multi-track stems</li>
+        <li><b>Zero secrets / PII</b> stored in skills or configs</li>
+      </ul>
+      <p>
+        <a href="./docs/SETUP.md"><strong>Follow the Setup Guide →</strong></a>
+      </p>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Installation
+## End-to-End Pipeline
 
-Install directly into **Antigravity**, **Cursor**, **Claude Code**, or any compatible agent using the Skills CLI:
+![Friday Merchant Studio Production Pipeline](./assets/pipeline-diagram.svg)
+
+---
+
+## 6 Non-Repetitive Story Format Modes
+
+Pick **one** format per video — never mix conflicting styles or repeat the same dark-card template back-to-back:
+
+| Mode | Best For | Visual & Motion Language | Audio Strategy |
+| :--- | :--- | :--- | :--- |
+| **`beat-dump`** | Monthly recaps, travel/street sets, golden-hour series | 10–12 hero shots or muted Reel B-roll, `1.2–1.8s` cuts, 3-split retro frames & 4-square montage grids, subtle camera push/zoom-out. | Silent or SFX-only (`--no-bgm`) for Instagram trending audio. |
+| **`poetic-hinglish`** | Shayari, sunsets, moody streets, emotional storytelling | 35mm film grain, letterbox framing, calm negative space, `Playfair Display` / `Cormorant Garamond` / thin typewriter type, Roman Hinglish captions. **No neon particles or SaaS cards.** | Soft Hinglish/Hindi/Urdu VO + minimal ambient/piano underscore. |
+| **`raw-to-final`** | Editing flex, lighting breakdowns, BTS reveals | Opens `00:00–00:02` on the finished hero shot first, then cuts to raw unedited frame, gear/location BTS, and graded reveal. | Crisp shutter/whoosh SFX + beat-synced cuts (VO optional). |
+| **`editorial-3d`** | Explainers, myth-busting, tech/AI breakdowns | `@remotion/three` (`gl: "angle"`) 3D glass cards, tilted floating UI widgets, red SVG marker overlays (`stroke-dashoffset`), `rembg` 3-layer depth cutouts, kinetic captions. | Punchy VO + ducked BGM (`-22 dB`) + UI/marker/whoosh SFX. |
+| **`scrapbook-recap`** | Year-end recaps, milestones, *"Photos I didn't post"* | Tactile paper/polaroid page-flip transitions, minimal date/location stamps, warm nostalgia, zero tech clutter. | Paper-flip/shutter SFX or subtle bed (`--no-bgm` supported). |
+| **`charai`** *(2D Bonus)* | Parables, skits, animated explainers, lip-sync stories | Deterministic local 2D character animation & lip-sync via [`CharAI`](https://github.com/riponcm/CharAI), rendered to MP4 or transparent WebM/ProRes/PNG frames. | Lip-synced VO + light SFX composited in HyperFrames/Remotion. |
+
+---
+
+## Quick Start
+
+### 1. Install the Skill (1 Command)
 
 ```bash
+# Project-local install (recommended for teams & version pinning)
 npx skills add inamerchant/friday-merchant-studio
-```
 
-To install globally across all projects (syncs to `~/.agents/skills/` and `~/.gemini/config/skills/`):
-
-```bash
+# Global install across all workspaces
 npx skills add inamerchant/friday-merchant-studio -g
 ```
 
-### Reference Blueprint Analyzer Usage
+> Or download the portable release bundle **`friday-merchant-studio-v1.0.0.zip`** (with `SHA256SUMS.txt`) from the [**Latest GitHub Release**](https://github.com/inamerchant/friday-merchant-studio/releases/latest) — ideal for **ChatGPT**, offline setups, or manual folder installs.
+
+### 2. Run the Reference Blueprint Analyzer *(Optional)*
 
 ```bash
 pip install -U yt-dlp
-python .agents/skills/friday-merchant-studio/scripts/analyze_url.py "<video_url>" "<style_name>"
+python .agents/skills/friday-merchant-studio/scripts/analyze_url.py "<reel_or_youtube_url>" "<style_name>"
 ```
 
-- Automatically cleans up `.tmp_ref/<style_name>/` immediately after saving `references/blueprints/<style_name>.md`.
-- Supports `--extract-only` (inspect extracted keyframes before cleaning up with `--cleanup-only <style_name>`).
+- Automatically cleans up `.tmp_ref/<style_name>/` after writing `references/blueprints/<style_name>.md`.
+- Supports `--extract-only` to visually inspect keyframes before finalizing with `--cleanup-only <style_name>`.
 
-## Prerequisites
+### 3. Try an Example Prompt
 
-- **Node.js** (20+) with **Remotion** (`@remotion/three`, `three`) or **HyperFrames** (`npx hyperframes`)
-- **FFmpeg / FFprobe** on `PATH` (`ffmpeg`, `ffprobe`)
-- **DeepFilterNet** CLI (`deepFilter`) for mandatory 48kHz voiceover denoising
-- **Python 3.10+** with `yt-dlp`, `rembg`, `onnxruntime`, and `Pillow`
-- **Optional MCP Servers:** Copy [`mcp_config.example.json`](./mcp_config.example.json) into `~/.gemini/config/mcp_config.json` and authenticate each MCP server (Pexafy, LottieFiles, Canva), plus Tavily and **ChatCut Desktop** for multi-track timeline export.
+> **Poetic Hinglish Reel:**
+> Using `friday-merchant-studio` in `poetic-hinglish` mode, turn `shayari.wav` into a 35-second 9:16 film. Run DeepFilterNet 48kHz cleanup (`-14 LUFS`), use `Cormorant Garamond` + clean Roman Hinglish subtitles (`<= 0.15s` sync), subtle 35mm grain, and pass the 5-keyframe QA Gate before exporting.
+
+> **Editorial 3D Explainer:**
+> Using `friday-merchant-studio` in `editorial-3d` mode, research 3 verified facts on `[topic]`, build a tight beat sheet with a 0–2s hook, render 3D floating cards via `@remotion/three` (`gl: "angle"`), export editable `config.json` + ChatCut tracks, and pass all Pre-Render QA checks.
+
+> **Beat-Dump Photo Recap (Trending Audio Ready):**
+> Using `friday-merchant-studio` in `beat-dump` mode, sequence 10 hero shots from `./photos/` with `1.4s` cuts and 3-split retro frames, exporting `--no-bgm` (SFX-only) so I can attach a trending Instagram song.
+
+---
+
+## Packages & Connected Toolkits
+
+Every required binary, npm package, Python library, companion open-source repo, and optional MCP server is cataloged with install commands in [**`docs/PACKAGES.md`**](./docs/PACKAGES.md).
+
+| Layer | Packages / Toolkits | Role |
+| :--- | :--- | :--- |
+| **Skill Package** | `inamerchant/friday-merchant-studio` · Release `.zip` | Canonical `SKILL.md`, blueprints & analyzer script |
+| **Core Runtimes** | `Node.js` (20+/22+ LTS) · `Python` (3.10+) · `ffmpeg` / `ffprobe` | Local rendering, scripting & media inspection |
+| **Video & 3D** | `remotion` · `@remotion/cli` · `@remotion/three` · `@react-three/fiber` · `three` · `hyperframes` | 2D / 2.5D / 3D WebGL local CPU rendering |
+| **Audio & Vision** | `deepfilternet` (`deepFilter`) · `rembg` · `onnxruntime` · `Pillow` · `yt-dlp` | 48kHz denoising, `-14 LUFS` mastering, cutouts & reference analysis |
+| **Research** | `gpt-researcher` · `langchain-google-genai` · **Tavily** MCP | Autonomous trend & fact research (DuckDuckGo fallback) |
+| **Companion Skills** | [`motion-graphics-skills`](https://github.com/imMamdouhaboammar/motion-graphics-skills) · [`remotion-dev/skills`](https://github.com/remotion-dev/skills) · [`CharAI`](https://github.com/riponcm/CharAI) | 64 motion skills, official Remotion skills, 2D character engine |
+| **Optional MCPs** | `pexafy` · `lottiefiles` · `canva` · `tavily` · **ChatCut Desktop** | Stock photos, vectors, covers, search & multi-track timeline export |
+
+*All API keys stay strictly in your own environment variables (`GEMINI_API_KEY`, `TAVILY_API_KEY`). Copy [`mcp_config.example.json`](./mcp_config.example.json) (URLs only — zero secrets) to configure optional MCP servers.*
+
+---
+
+## Repository Structure
+
+```text
+friday-merchant-studio/
+├── .agents/skills/friday-merchant-studio/
+│   ├── SKILL.md                          # Canonical skill specification (v1.0.0)
+│   ├── references/blueprints/            # Antigravity motion grammar & 3 reference blueprints
+│   └── scripts/analyze_url.py            # yt-dlp + FFmpeg Link-to-Style-Blueprint analyzer
+├── .claude-plugin/plugin.json            # Claude Code plugin manifest
+├── .github/
+│   ├── ISSUE_TEMPLATE/                   # Bug & feature/format request forms
+│   ├── PULL_REQUEST_TEMPLATE.md          # Release/setup/security PR checklist
+│   ├── release.yml                       # Automated release-note categorization
+│   └── workflows/
+│       ├── ci.yml                        # Skill, syntax, link & zero-secret validator
+│       └── release.yml                   # Auto-builds ZIP + SHA256SUMS + GitHub Release on v* tags
+├── assets/
+│   ├── hero-banner.svg                   # Custom editorial SVG hero banner
+│   ├── pipeline-diagram.svg              # End-to-end studio workflow diagram
+│   └── demo-editorial-red.gif            # Live 9:16 editorial-red preview GIF
+├── docs/
+│   ├── SETUP.md                          # Setup guide for every AI platform & OS
+│   ├── PACKAGES.md                       # Complete packages, binaries & MCP inventory
+│   └── RELEASING.md                      # SemVer policy, checklist & automated releases
+├── scripts/
+│   ├── validate_repo.py                  # Repo, link, version & secret/PII scanner
+│   └── package_release.py                # Deterministic release ZIP + SHA-256 generator
+├── AGENTS.md                             # Universal agent router (Codex, Copilot, OpenCode, etc.)
+├── CHANGELOG.md                          # Keep a Changelog history (v0.1.0 → v1.0.0)
+├── CODE_OF_CONDUCT.md                    # Community standards
+├── CONTRIBUTING.md                       # Contribution & blueprint guide
+├── LICENSE                               # MIT License
+├── SECURITY.md                           # Security & zero-secret policy
+├── VERSION                               # Single source of truth version (1.0.0)
+└── mcp_config.example.json               # Sanitized MCP server endpoints (zero secrets)
+```
+
+---
+
+## Releases & Versioning
+
+Every meaningful upgrade publishes a **new Semantic Version GitHub Release** (`v0.1.0` → `v0.2.0` → `v0.3.0` → `v1.0.0` → `v1.1.0`…) with updated **Setup Guide links**, **Package changes**, **Changelog entries**, and a downloadable **`friday-merchant-studio-vX.Y.Z.zip` + `SHA256SUMS.txt`**.
+
+| Version | Date | Release Notes & Highlights |
+| :--- | :--- | :--- |
+| [**`v1.0.0`**](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.0.0) *(Latest)* | 2027-01-01 | Universal agent support (Claude Code, Antigravity, Codex, ChatGPT, Cursor & more), hero redesign, `docs/SETUP.md`, `docs/PACKAGES.md`, `docs/RELEASING.md`, CI + automated release ZIP pipeline. |
+| [`v0.3.0`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.3.0) | 2026-12-31 | 6 format-first modes, `scripts/analyze_url.py`, `antigravity-motion-grammar` blueprints, Tavily + `gpt-researcher`, Roman Hinglish subtitles, blocking QA Gate *(legacy draft `v3.1`)*. |
+| [`v0.2.1`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.2.1) | 2026-12-30 | Added 3D WebGL UI motion mode with `@remotion/three` *(legacy draft `v2.1`)*. |
+| [`v0.2.0`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.2.0) | 2026-12-30 | Added `apple-ui-viral` 3-layer depth sandwich, Step 0 auto-research & beat sheet, anti-slideshow physics, `config.json` & ChatCut stems *(legacy draft `v2.0`)*. |
+| [`v0.1.1`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.1.1) | 2026-12-30 | Embedded `assets/demo-editorial-red.gif` live 9:16 preview in README. |
+| [`v0.1.0`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.1.0) | 2026-12-30 | Initial skill release with 3 modes (`editorial-red`, `kinetic-captions`, `poetic-hindi`), DeepFilterNet 48kHz audio pipeline, MIT license. |
+
+See [**`CHANGELOG.md`**](./CHANGELOG.md) for full details and [**`docs/RELEASING.md`**](./docs/RELEASING.md) for how new releases are published.
+
+---
+
+## Documentation
+
+- [**Setup & Multi-Platform Guide (`docs/SETUP.md`)**](./docs/SETUP.md) — Claude Code, Antigravity, Codex, ChatGPT, Cursor, Windsurf, Gemini CLI, Copilot & OS setup
+- [**Packages & Toolkits Inventory (`docs/PACKAGES.md`)**](./docs/PACKAGES.md) — Every runtime, npm package, `pip` package, companion repo & MCP server
+- [**Release Policy & Automation (`docs/RELEASING.md`)**](./docs/RELEASING.md) — SemVer rules, release checklist & GitHub Actions bundler
+- [**Contributing Guide (`CONTRIBUTING.md`)**](./CONTRIBUTING.md) — Adding formats, blueprints & validating locally
+- [**Security Policy (`SECURITY.md`)**](./SECURITY.md) — Zero-secret rules & responsible disclosure
+
+---
+
+## Creator & Community
+
+Built and maintained by **Nooraalam Merchant** ([`@inamerchant`](https://github.com/inamerchant)) · [FyntiriX](https://fyntirix.com)
+
+- **Photography & Visual Storytelling:** [`@mdcreativepx.in`](https://www.instagram.com/mdcreativepx.in/)
+- **Shayari & Storytelling:** [`@iamnmerchant`](https://www.instagram.com/iamnmerchant/)
+- **YouTube:** *The Merchant Mindset*
+- **Portfolio:** [nalammerchant.netlify.app](https://nalammerchant.netlify.app)
+
+If this skill saves you hours or paid video credits, consider starring the repo, sharing it with fellow creators, or opening an [Issue](https://github.com/inamerchant/friday-merchant-studio/issues) with a format idea.
 
 ## License
 
-[MIT](./LICENSE)
+Released under the [MIT License](./LICENSE) © 2026 N Alam Merchant. Companion open-source tools (such as `CharAI`, `Remotion`, `HyperFrames`, and `gpt-researcher`) keep their own respective licenses — see [`docs/PACKAGES.md`](./docs/PACKAGES.md).

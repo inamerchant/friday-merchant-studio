@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report an issue with the skill, analyze_url.py, docs, or an AI platform setup.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Please do **not** include API keys, tokens, cookies, or private media.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: AI Platform / Agent
+      options:
+        - Claude Code
+        - Antigravity
+        - OpenAI Codex CLI
+        - ChatGPT
+        - Cursor
+        - Windsurf
+        - Gemini CLI
+        - GitHub Copilot
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Release Version
+      placeholder: "e.g. v1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS & Tool Versions
+      placeholder: "e.g. Windows 11, Node 22, Python 3.12, FFmpeg 7.x"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear steps to reproduce and any error output (with secrets removed).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true

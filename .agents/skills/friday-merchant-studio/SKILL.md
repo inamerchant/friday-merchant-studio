@@ -1,9 +1,11 @@
 ---
 name: friday-merchant-studio
-description: Visual Storytelling & Reference-Driven Studio (v3.1) for Nooraalam Merchant (@mdcreativepx.in / @iamnmerchant / merchanox). Combines yt-dlp + FFmpeg reference blueprint extraction, autonomous Tavily + gpt-researcher trend research, 6 non-repetitive story formats (beat-dump, poetic-hinglish, raw-to-final, editorial-3d, scrapbook-recap, charai), Roman Hinglish subtitles, DeepFilterNet 48kHz (-14 LUFS), 100% free local CPU/WebGL rendering, ChatCut tracks + config.json, and a blocking Pre-Render QA Gate.
+description: Visual Storytelling & Reference-Driven Studio (v1.0.0) for Nooraalam Merchant (@mdcreativepx.in / @iamnmerchant / merchanox). Compatible with Claude Code, Antigravity, OpenAI Codex, ChatGPT, Cursor, Windsurf, Gemini CLI, and more. Combines yt-dlp + FFmpeg reference blueprint extraction, autonomous Tavily + gpt-researcher trend research, 6 non-repetitive story formats (beat-dump, poetic-hinglish, raw-to-final, editorial-3d, scrapbook-recap, charai), Roman Hinglish subtitles, DeepFilterNet 48kHz (-14 LUFS), 100% free local CPU/WebGL rendering, ChatCut tracks + config.json, and a blocking Pre-Render QA Gate.
 ---
 
-# Friday Merchant Studio — Visual Storytelling & Reference-Driven Studio (v3.1)
+# Friday Merchant Studio — Visual Storytelling & Reference-Driven Studio (v1.0.0)
+
+> **Cross-Platform Release:** Runs on **Claude Code**, **Antigravity**, **OpenAI Codex CLI**, **ChatGPT** (Projects / Custom GPTs), **Cursor**, **Windsurf**, **Gemini CLI**, **GitHub Copilot**, **OpenCode**, **Cline / Roo Code**, and any Agent Skills-compatible assistant. *(Standardized SemVer release consolidating legacy draft spec `v3.1`.)*
 
 ## 1. Creator Brand & Creative Identity (Mandatory Context)
 - **Creator:** Nooraalam Merchant

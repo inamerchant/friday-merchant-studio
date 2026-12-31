@@ -1,0 +1,26 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+  categories:
+    - title: Breaking Changes
+      labels:
+        - breaking
+    - title: New Features & Formats
+      labels:
+        - enhancement
+        - feature
+        - blueprint
+    - title: Bug Fixes
+      labels:
+        - bug
+    - title: Documentation & Setup Guides
+      labels:
+        - documentation
+    - title: Maintenance & Releases
+      labels:
+        - chore
+        - ci
+    - title: Other Changes
+      labels:
+        - "*"

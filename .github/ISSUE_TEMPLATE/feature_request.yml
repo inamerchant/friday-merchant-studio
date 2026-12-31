@@ -1,0 +1,29 @@
+name: Feature or Format Request
+description: Propose a new story format mode, blueprint grammar, platform guide, or package improvement.
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Proposal Type
+      options:
+        - New Story Format Mode
+        - Motion Grammar / Reference Blueprint
+        - AI Platform Setup Guide (Claude Code, Codex, ChatGPT, etc.)
+        - Audio / Video / Script Tooling
+        - Documentation / Release Process
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary & Why It Helps
+      description: Describe the creative or technical improvement (structure only — never request copyrighted footage).
+    validations:
+      required: true
+  - type: textarea
+    id: packages
+    attributes:
+      label: New Packages or Tools Needed (if any)
+      placeholder: "e.g. free local CPU tool, license, install command"

@@ -1,0 +1,89 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Validate, Package & Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tagged commit
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify tag matches VERSION
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          FILE_VER="$(tr -d '[:space:]' < VERSION)"
+          echo "Tag version: $TAG | VERSION file: $FILE_VER"
+          if [[ "$TAG" != "$FILE_VER" ]]; then
+            echo "::error::Tag v$TAG does not match VERSION file ($FILE_VER)"
+            exit 1
+          fi
+
+      - name: Run repository validator
+        run: python scripts/validate_repo.py
+
+      - name: Build release ZIP and SHA256SUMS.txt
+        shell: bash
+        run: |
+          python scripts/package_release.py --version "${GITHUB_REF_NAME}" --out dist
+          ls -lh dist/
+
+      - name: Generate release notes from CHANGELOG
+        shell: bash
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          python - "$VER" <<'PY' > release-notes.md
+          import re, sys
+          from pathlib import Path
+
+          ver = sys.argv[1]
+          changelog = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          match = re.search(rf"## \[{re.escape(ver)}\].*?(?=\n## \[|\Z)", changelog, re.DOTALL)
+          section = match.group(0).strip() if match else f"## [{ver}]\n\nSee CHANGELOG.md for details."
+
+          footer = f"""
+
+          ---
+
+          ### Quick Install (Claude Code, Antigravity, Codex, Cursor, Windsurf, Gemini CLI & more)
+          ```bash
+          npx skills add inamerchant/friday-merchant-studio
+          ```
+
+          - **Portable Package:** Download `friday-merchant-studio-v{ver}.zip` and verify against `SHA256SUMS.txt` (ideal for **ChatGPT Projects / Custom GPTs** and offline installs).
+          - **Setup Guide (All Platforms):** [docs/SETUP.md](https://github.com/inamerchant/friday-merchant-studio/blob/v{ver}/docs/SETUP.md)
+          - **Full Packages & Toolkits List:** [docs/PACKAGES.md](https://github.com/inamerchant/friday-merchant-studio/blob/v{ver}/docs/PACKAGES.md)
+          - **Full Changelog:** [CHANGELOG.md](https://github.com/inamerchant/friday-merchant-studio/blob/v{ver}/CHANGELOG.md)
+          """
+          print(section + "\n" + footer.strip())
+          PY
+
+      - name: Publish or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          ZIP_FILE="dist/friday-merchant-studio-${GITHUB_REF_NAME}.zip"
+          SUMS_FILE="dist/SHA256SUMS.txt"
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" "$ZIP_FILE" "$SUMS_FILE" --clobber
+            gh release edit "${GITHUB_REF_NAME}" --notes-file release-notes.md --latest
+          else
+            gh release create "${GITHUB_REF_NAME}" "$ZIP_FILE" "$SUMS_FILE" \
+              --title "Friday Merchant Studio ${GITHUB_REF_NAME}" \
+              --notes-file release-notes.md \
+              --latest
+          fi

@@ -1,0 +1,31 @@
+{
+  "name": "friday-merchant-studio",
+  "version": "1.0.0",
+  "description": "Visual Storytelling & Reference-Driven Studio Agent Skill for 9:16 Reels, narrative films, and 2D/3D motion graphics with 100% free local CPU/WebGL rendering, DeepFilterNet 48kHz audio mastering, and a blocking Pre-Render QA Gate. Works with Claude Code, Antigravity, OpenAI Codex, ChatGPT, Cursor, Windsurf, Gemini CLI, and more.",
+  "author": {
+    "name": "N Alam Merchant",
+    "url": "https://github.com/inamerchant"
+  },
+  "homepage": "https://github.com/inamerchant/friday-merchant-studio",
+  "repository": "https://github.com/inamerchant/friday-merchant-studio",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "antigravity",
+    "openai-codex",
+    "chatgpt",
+    "cursor",
+    "motion-graphics",
+    "remotion",
+    "hyperframes",
+    "deepfilternet",
+    "ffmpeg",
+    "reels",
+    "visual-storytelling",
+    "charai"
+  ],
+  "skills": [
+    "./.agents/skills/friday-merchant-studio"
+  ]
+}

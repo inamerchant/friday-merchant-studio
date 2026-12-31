@@ -93,36 +93,6 @@ Because the studio follows the open [`SKILL.md`](https://agentskills.io/specific
 | **OpenCode / Cline / Roo Code / Goose** | Supported | Universal `SKILL.md` + `AGENTS.md` discovery |
 
 > Full copy-paste installation commands for every platform are in [**`docs/SETUP.md`**](./docs/SETUP.md).
-
----
-
-## Demo Preview
-
-<table>
-  <tr>
-    <td align="center" width="340">
-      <img src="./assets/demo-editorial-red.gif" width="270" alt="Friday Merchant Studio editorial-red 9:16 demo preview" />
-      <br />
-      <sub><code>editorial-red</code> · 1080×1920 (9:16) · 8.0s preview GIF (943 KiB)</sub>
-    </td>
-    <td valign="top">
-      <h3>What You're Seeing</h3>
-      <p>High-contrast editorial motion graphics rendered locally using the <b>Friday Merchant Studio</b> pipeline — bold tight-tracked typography, B&amp;W subject cutouts with crimson rim accents, geometric framing, snappy spring entrances, and beat-synced pacing.</p>
-      <h4>End-to-End Guarantees</h4>
-      <ul>
-        <li><b>0–2s instant scroll-stop hook</b> (no slow logo intros)</li>
-        <li><b>Zero dead zones</b> (continuous subtle drift &amp; tight cuts)</li>
-        <li><b>Roman Hinglish subtitles</b> (prevents Devanagari font glitches)</li>
-        <li><b>Editable <code>config.json</code></b> + ChatCut multi-track stems</li>
-        <li><b>Zero secrets / PII</b> stored in skills or configs</li>
-      </ul>
-      <p>
-        <a href="./docs/SETUP.md"><strong>Follow the Setup Guide →</strong></a>
-      </p>
-    </td>
-  </tr>
-</table>
-
 ---
 
 ## End-to-End Pipeline

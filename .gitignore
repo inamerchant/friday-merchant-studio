@@ -1,13 +1,20 @@
-# Secrets, credentials, and environment files
+# Secrets, credentials, cookies, and environment files
 .env
 .env.*
 *token*
 *secret*
 *oauth*
+*cookies*
 mcp_config.json
 mcp_oauth_tokens.json
 *.pem
 *.key
+
+# Temporary reference downloads & private media
+.tmp_ref/
+2026-photos/
+references/demos/*.mp4
+references/demos/*.mov
 
 # Rendered media and audio processing artifacts
 *.mp4

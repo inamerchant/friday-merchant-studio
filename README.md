@@ -15,7 +15,7 @@
 
 **Works With:** `Claude Code` · `Antigravity` · `OpenAI Codex` · `ChatGPT` · `Cursor` · `Windsurf` · `Gemini CLI` · `GitHub Copilot` · `OpenCode` · `Cline / Roo Code`
 
-[**Quick Start**](#-quick-start) · [**Setup Guide**](./docs/SETUP.md) · [**All Packages**](./docs/PACKAGES.md) · [**Releases (`v1.0.0`)**](https://github.com/inamerchant/friday-merchant-studio/releases) · [**Changelog**](./CHANGELOG.md) · [**Demo Preview**](#-demo-preview)
+[**Quick Start**](#-quick-start) · [**Setup Guide**](./docs/SETUP.md) · [**All Packages**](./docs/PACKAGES.md) · [**Releases (`v1.1.0`)**](https://github.com/inamerchant/friday-merchant-studio/releases) · [**Changelog**](./CHANGELOG.md) · [**Demo Preview**](#-demo-preview)
 
 </div>
 
@@ -25,9 +25,9 @@
 
 Most AI video workflows either burn paid cloud credits or output repetitive, robotic slideshows with noisy audio and broken captions. **Friday Merchant Studio** turns your coding or chat agent into a disciplined, reference-driven visual storytelling director:
 
-- **Format-First, Anti-Repetition Architecture:** Choose **one** of **6 distinct story formats** per Reel so consecutive videos never look like the same recycled template.
+- **Format-First, Anti-Repetition Architecture:** Choose **one** of **7 distinct story formats** per Reel so consecutive videos never look like the same recycled template.
 - **Link-to-Blueprint Analyzer (`scripts/analyze_url.py`):** Paste an Instagram Reel, YouTube video, or Short URL — it extracts keyframes and cut/audio pacing metadata into a permanent Markdown Style Blueprint, then **immediately deletes temporary video downloads**.
-- **Broadcast-Ready Local Audio:** Enforces `ffmpeg` 48kHz mono WAV conversion → **DeepFilterNet** denoising → **`-14 LUFS`** loudness normalization (or clean `--no-bgm` / SFX-only exports for Instagram trending audio).
+- **Broadcast-Ready Local Audio & Tactile Foley:** Single-take energetic Hinglish female voiceover (`en-in-commercial-2` via `gemini-3.8-flash-lite-tts` or `edge-tts` fallback) → `ffmpeg` 48kHz mono WAV → **DeepFilterNet** denoising → crisp **paper, text-written & animation micro-foley** (`scripts/foley_audio_toolkit.py`) + auto-ducked 112 BPM curiosity soundtrack → **two-pass `-14.0 LUFS`** single-track master (or `--no-bgm` / SFX-only for Instagram trending audio).
 - **100% Free CPU / WebGL Rendering:** Built for laptops without dedicated GPUs using **Remotion** (`@remotion/three` with `gl: "angle"`), **HyperFrames**, **CharAI**, `rembg`, `Pillow`, and **ChatCut Desktop** multi-track exports. Never burns paid Runway, Kling, or cloud video credits unless you explicitly approve.
 - **Blocking Pre-Render QA Gate:** No video is marked complete until **100% caption proofreading**, **`<= 0.15s` audio-to-caption sync**, and **5-keyframe 9:16 safe-zone inspection** pass.
 
@@ -88,7 +88,7 @@ Because the studio follows the open [`SKILL.md`](https://agentskills.io/specific
 
 ---
 
-## 6 Non-Repetitive Story Format Modes
+## 7 Non-Repetitive Story Format Modes
 
 Pick **one** format per video — never mix conflicting styles or repeat the same dark-card template back-to-back:
 
@@ -100,6 +100,7 @@ Pick **one** format per video — never mix conflicting styles or repeat the sam
 | **`editorial-3d`** | Explainers, myth-busting, tech/AI breakdowns | `@remotion/three` (`gl: "angle"`) 3D glass cards, tilted floating UI widgets, red SVG marker overlays (`stroke-dashoffset`), `rembg` 3-layer depth cutouts, kinetic captions. | Punchy VO + ducked BGM (`-22 dB`) + UI/marker/whoosh SFX. |
 | **`scrapbook-recap`** | Year-end recaps, milestones, *"Photos I didn't post"* | Tactile paper/polaroid page-flip transitions, minimal date/location stamps, warm nostalgia, zero tech clutter. | Paper-flip/shutter SFX or subtle bed (`--no-bgm` supported). |
 | **`charai`** *(2D Bonus)* | Parables, skits, animated explainers, lip-sync stories | Deterministic local 2D character animation & lip-sync via [`CharAI`](https://github.com/riponcm/CharAI), rendered to MP4 or transparent WebM/ProRes/PNG frames. | Lip-synced VO + light SFX composited in HyperFrames/Remotion. |
+| **`paper-cut-vox`** | Science & perception explainers, illusions, *"why does X happen?"* | 12 fps stepped ("on twos") torn archival paper cards, halftone corners, tape/pins/stamps, red SVG markers, pre-baked grain PNG, `facts.md` verified proof visuals. | Energetic Hinglish female VO + crisp paper/text/animation micro-foley + ducked 112 BPM curiosity soundtrack (`-14.0 LUFS`). |
 
 ---
 
@@ -115,7 +116,7 @@ npx skills add inamerchant/friday-merchant-studio
 npx skills add inamerchant/friday-merchant-studio -g
 ```
 
-> Or download the portable release bundle **`friday-merchant-studio-v1.0.0.zip`** (with `SHA256SUMS.txt`) from the [**Latest GitHub Release**](https://github.com/inamerchant/friday-merchant-studio/releases/latest) — ideal for **ChatGPT**, offline setups, or manual folder installs.
+> Or download the portable release bundle **`friday-merchant-studio-v1.1.0.zip`** (with `SHA256SUMS.txt`) from the [**Latest GitHub Release**](https://github.com/inamerchant/friday-merchant-studio/releases/latest) — ideal for **ChatGPT**, offline setups, or manual folder installs.
 
 ### 2. Run the Reference Blueprint Analyzer *(Optional)*
 
@@ -146,7 +147,7 @@ Every required binary, npm package, Python library, companion open-source repo, 
 
 | Layer | Packages / Toolkits | Role |
 | :--- | :--- | :--- |
-| **Skill Package** | `inamerchant/friday-merchant-studio` · Release `.zip` | Canonical `SKILL.md`, blueprints & analyzer script |
+| **Skill Package** | `inamerchant/friday-merchant-studio` · Release `.zip` | Canonical `SKILL.md`, blueprints, `analyze_url.py` & `foley_audio_toolkit.py` |
 | **Core Runtimes** | `Node.js` (20+/22+ LTS) · `Python` (3.10+) · `ffmpeg` / `ffprobe` | Local rendering, scripting & media inspection |
 | **Video & 3D** | `remotion` · `@remotion/cli` · `@remotion/three` · `@react-three/fiber` · `three` · `hyperframes` | 2D / 2.5D / 3D WebGL local CPU rendering |
 | **Audio & Vision** | `deepfilternet` (`deepFilter`) · `rembg` · `onnxruntime` · `Pillow` · `yt-dlp` | 48kHz denoising, `-14 LUFS` mastering, cutouts & reference analysis |
@@ -163,9 +164,13 @@ Every required binary, npm package, Python library, companion open-source repo, 
 ```text
 friday-merchant-studio/
 ├── .agents/skills/friday-merchant-studio/
-│   ├── SKILL.md                          # Canonical skill specification (v1.0.0)
-│   ├── references/blueprints/            # Antigravity motion grammar & 3 reference blueprints
-│   └── scripts/analyze_url.py            # yt-dlp + FFmpeg Link-to-Style-Blueprint analyzer
+│   ├── SKILL.md                          # Canonical skill specification (v1.1.0)
+│   ├── references/
+│   │   ├── audio-foley-and-voice.md      # Hinglish TTS, tactile micro-foley & -14.0 LUFS mastering guide
+│   │   └── blueprints/                   # Antigravity motion grammar & 3 reference blueprints
+│   └── scripts/
+│       ├── analyze_url.py                # yt-dlp + FFmpeg Link-to-Style-Blueprint analyzer
+│       └── foley_audio_toolkit.py        # 14 SFX generators, Vox soundtrack & two-pass loudnorm helper
 ├── .claude-plugin/plugin.json            # Claude Code plugin manifest
 ├── .github/
 │   ├── ISSUE_TEMPLATE/                   # Bug & feature/format request forms
@@ -186,12 +191,12 @@ friday-merchant-studio/
 │   ├── validate_repo.py                  # Repo, link, version & secret/PII scanner
 │   └── package_release.py                # Deterministic release ZIP + SHA-256 generator
 ├── AGENTS.md                             # Universal agent router (Codex, Copilot, OpenCode, etc.)
-├── CHANGELOG.md                          # Keep a Changelog history (v0.1.0 → v1.0.0)
+├── CHANGELOG.md                          # Keep a Changelog history (v0.1.0 → v1.1.0)
 ├── CODE_OF_CONDUCT.md                    # Community standards
 ├── CONTRIBUTING.md                       # Contribution & blueprint guide
 ├── LICENSE                               # MIT License
 ├── SECURITY.md                           # Security & zero-secret policy
-├── VERSION                               # Single source of truth version (1.0.0)
+├── VERSION                               # Single source of truth version (1.1.0)
 └── mcp_config.example.json               # Sanitized MCP server endpoints (zero secrets)
 ```
 
@@ -203,7 +208,8 @@ Every meaningful upgrade publishes a **new Semantic Version GitHub Release** (`v
 
 | Version | Date | Release Notes & Highlights |
 | :--- | :--- | :--- |
-| [**`v1.0.0`**](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.0.0) *(Latest)* | 2027-01-01 | Universal agent support (Claude Code, Antigravity, Codex, ChatGPT, Cursor & more), hero redesign, `docs/SETUP.md`, `docs/PACKAGES.md`, `docs/RELEASING.md`, CI + automated release ZIP pipeline. |
+| [**`v1.1.0`**](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.1.0) *(Latest)* | 2027-01-01 | Mode 7 `paper-cut-vox`, single-take energetic Hinglish female VO (`en-in-commercial-2`), `foley_audio_toolkit.py` (14 tactile paper/text/animation SFX + 112 BPM curiosity soundtrack), two-pass `-14.0 LUFS` single-track master, fast `-c:v copy` audio remux & video-link-first delivery. |
+| [`v1.0.0`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.0.0) | 2027-01-01 | Universal agent support (Claude Code, Antigravity, Codex, ChatGPT, Cursor & more), hero redesign, `docs/SETUP.md`, `docs/PACKAGES.md`, `docs/RELEASING.md`, CI + automated release ZIP pipeline. |
 | [`v0.3.0`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.3.0) | 2026-12-31 | 6 format-first modes, `scripts/analyze_url.py`, `antigravity-motion-grammar` blueprints, Tavily + `gpt-researcher`, Roman Hinglish subtitles, blocking QA Gate *(legacy draft `v3.1`)*. |
 | [`v0.2.1`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.2.1) | 2026-12-30 | Added 3D WebGL UI motion mode with `@remotion/three` *(legacy draft `v2.1`)*. |
 | [`v0.2.0`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.2.0) | 2026-12-30 | Added `apple-ui-viral` 3-layer depth sandwich, Step 0 auto-research & beat sheet, anti-slideshow physics, `config.json` & ChatCut stems *(legacy draft `v2.0`)*. |

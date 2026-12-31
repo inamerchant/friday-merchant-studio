@@ -8,6 +8,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.1.0] — 2027-01-01
+
+Major audio, voiceover, and documentary explainer upgrade distilled from a live production Reel (`brain-lies-science`), bringing studio-grade tactile sound design, energetic conversational Hinglish narration, and reusable Python foley tooling directly into the skill.
+
+### Added
+- **Mode 7 — `paper-cut-vox` (Tactile Paper-Cut / Vox Science Documentary):** Deterministic **12 fps stepped ("on twos")** motion in a `24 fps` HyperFrames render, torn archival paper cards (`#FBF7EE` on `#F1E6D0`), cutting-mat grid, halftone corners, edge chromatic fringing, masking tape, pushpins, rubber stamps, red SVG marker strokes, offline local `.ttf` font loading, `facts.md` source verification, and mathematically exact code-drawn proof visuals.
+- **Energetic Conversational Hinglish Female Voiceover Standard:** Defaults to **`en-in-commercial-2`** on **`gemini-3.8-flash-lite-tts`** (`--language hi-IN`) in **single-take mode** (`<long pause>` markers between scenes — 1 API call instead of 7+, consistent tone & energy, avoids `gemini-3.8-flash-tts`'s 10 req/day free-tier limit), written in everyday conversational Hinglish (not Shuddh Hindi) with clean Roman Hinglish subtitles and `edge-tts` fallbacks (`hi-IN-SwaraNeural`, `en-IN-NeerjaExpressiveNeural`, `hi-IN-MadhurNeural`).
+- **Reusable Micro-Foley & Soundtrack Toolkit (`.agents/skills/friday-merchant-studio/scripts/foley_audio_toolkit.py`):** 100% free, local, deterministic 48 kHz NumPy + FFmpeg library with **14 tactile SFX generators** (paper flip/crinkle/card slap, text-write typewriter burst, pen write, marker draw, animation pop, directional whoosh slide, eye blink, rising counter ratchet tick, pushpin snap, focus-lock chirp, rubber-stamp thud, and warm "Aha!" discovery chime), plus an original **112 BPM Vox-style stereo curiosity soundtrack** (`Dm9 → Bbmaj7 → Fmaj7 → C6`).
+- **Audio, Foley & Voice Reference Guide (`.agents/skills/friday-merchant-studio/references/audio-foley-and-voice.md`):** Exact EQ/compression chains, RMS silence-gap timestamp alignment, speech-envelope ducking formulas, crisp `6.8 kHz` SFX bus polish, two-pass `-14.0 LUFS` mastering, pre-baked grain PNG optimization, and `-c:v copy` fast audio-only remuxing.
+- **Video-Link-First Delivery Standard:** Requires direct clickable `file:///` video link + path at the very top of every completed delivery response.
+
+### Changed
+- **Upgraded Mandatory Audio Pipeline (Section 6):** Enforces pre-mixing `vo + sfx + bgm` via two-pass FFmpeg `loudnorm=I=-14.0:TP=-1.2:LRA=7.0:linear=true` into a single stereo `<audio id="audio-mix">` stem in HyperFrames (preventing 3-track summing overshoot such as `-12.1 LUFS`) while still exporting separated editable stems to `chatcut-tracks-<project>/`.
+- **Crisp SFX Clarity Standard:** Replaced dull low-pass filtering (`2.4 kHz`) with a tactile `75 Hz – 6.8 kHz` bus so paper, typewriter/text-written, and animation cues stay unmistakably audible without overpowering the voice.
+- Updated `VERSION`, `.claude-plugin/plugin.json`, `SKILL.md`, `README.md`, `docs/SETUP.md`, and `docs/PACKAGES.md` to `v1.1.0`.
+
+---
+
 ## [1.0.0] — 2027-01-01
 
 First stable, production-grade release with full cross-platform agent packaging, automated CI/Releases, complete setup documentation, and a full toolkit/package inventory.
@@ -84,6 +102,7 @@ First stable, production-grade release with full cross-platform agent packaging,
 - **Smart Tool Routing & Optional MCP / Gemini CLI:** Pexafy, LottieFiles, Canva, ChatCut Desktop, and sanitized `mcp_config.example.json`.
 - MIT License and `.gitignore` protecting secrets and local environments.
 
+[1.1.0]: https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.1.0
 [1.0.0]: https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.0.0
 [0.3.0]: https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.3.0
 [0.2.1]: https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.2.1

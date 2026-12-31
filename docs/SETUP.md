@@ -1,4 +1,4 @@
-# Setup Guide — Friday Merchant Studio (`v1.0.0`)
+# Setup Guide — Friday Merchant Studio (`v1.1.0`)
 
 Complete, copy-paste setup instructions for running **Friday Merchant Studio** across **every major AI coding agent and chat platform**, plus local media prerequisites and verification steps.
 
@@ -89,9 +89,10 @@ OpenAI Codex automatically reads the root [`../AGENTS.md`](../AGENTS.md), which 
 
 ChatGPT doesn't run `npx skills add` inside the web app, so use the **portable release bundle** for the cleanest experience:
 
-1. Download **`friday-merchant-studio-v1.0.0.zip`** from the [Latest GitHub Release](https://github.com/inamerchant/friday-merchant-studio/releases/latest) and extract it (or download `SKILL.md` + `references/blueprints/*.md`).
+1. Download **`friday-merchant-studio-v1.1.0.zip`** from the [Latest GitHub Release](https://github.com/inamerchant/friday-merchant-studio/releases/latest) and extract it (or download `SKILL.md` + `references/**/*.md`).
 2. In **ChatGPT Projects** (or a **Custom GPT** → *Configure → Knowledge*), upload:
    - `.agents/skills/friday-merchant-studio/SKILL.md`
+   - `.agents/skills/friday-merchant-studio/references/audio-foley-and-voice.md`
    - `.agents/skills/friday-merchant-studio/references/blueprints/antigravity-motion-grammar.md`
    - `.agents/skills/friday-merchant-studio/references/blueprints/antigravity-ref-1.md`
    - `.agents/skills/friday-merchant-studio/references/blueprints/antigravity-ref-2.md`
@@ -102,7 +103,7 @@ ChatGPT doesn't run `npx skills add` inside the web app, so use the **portable r
    Follow the attached friday-merchant-studio SKILL.md as your creative director and production specification.
    Before writing code or scripts:
    1. Run Step 0 trend research (if web search is enabled) and output a frame-exact beat sheet (0-2s hook -> 1.0-1.8s beats -> climax -> outro).
-   2. Pick ONE format mode (beat-dump, poetic-hinglish, raw-to-final, editorial-3d, scrapbook-recap, or charai). Never repeat templates or mix conflicting styles.
+   2. Pick ONE format mode (beat-dump, poetic-hinglish, raw-to-final, editorial-3d, scrapbook-recap, charai, or paper-cut-vox). Never repeat templates or mix conflicting styles.
    3. Use Roman Hinglish subtitles with <= 0.15s sync guidance for Hindi/Hinglish storytelling.
    4. Default to 100% free local CPU/WebGL tooling (Remotion, HyperFrames, CharAI, FFmpeg, DeepFilterNet -14 LUFS, rembg, Pillow). Never recommend paid video generation unless explicitly approved.
    5. Generate runnable Remotion/HyperFrames/Python/FFmpeg commands and editable config.json so I can render locally, and walk through the 3-step Blocking Pre-Render QA Gate before declaring the video done.
@@ -167,10 +168,10 @@ Or copy `.agents/skills/friday-merchant-studio/` into that tool's skills folder 
 ### Manual / Offline Release ZIP Install
 
 1. Go to [**Releases**](https://github.com/inamerchant/friday-merchant-studio/releases/latest).
-2. Download `friday-merchant-studio-v1.0.0.zip` and `SHA256SUMS.txt`.
+2. Download `friday-merchant-studio-v1.1.0.zip` and `SHA256SUMS.txt`.
 3. Verify checksum:
    - **macOS / Linux:** `sha256sum -c SHA256SUMS.txt` (or `shasum -a 256 -c SHA256SUMS.txt`)
-   - **Windows PowerShell:** `Get-FileHash friday-merchant-studio-v1.0.0.zip -Algorithm SHA256`
+   - **Windows PowerShell:** `Get-FileHash friday-merchant-studio-v1.1.0.zip -Algorithm SHA256`
 4. Extract and copy `.agents/skills/friday-merchant-studio/` into your agent's skills directory.
 
 ---
@@ -212,20 +213,22 @@ sudo apt update && sudo apt install -y ffmpeg python3 python3-venv python3-pip
 pip install -U yt-dlp rembg onnxruntime pillow
 ```
 
-### Mandatory Voice Cleanup (`DeepFilterNet`)
+### Mandatory Voice Cleanup & Foley Mastering (`DeepFilterNet` + Two-Pass `-14.0 LUFS`)
 
 Install in a dedicated virtual environment if your system Python is very new:
 
 ```bash
-pip install deepfilternet
+pip install deepfilternet numpy edge-tts
 ```
 
-Standard 3-step audio mastering command used by the skill:
+Standard audio mastering pipeline (see `references/audio-foley-and-voice.md` and `scripts/foley_audio_toolkit.py`):
 ```bash
-ffmpeg -y -i input_audio -ar 48000 -ac 1 voice_48k.wav
-deepFilter voice_48k.wav -o cleaned/
-# Then normalize loudness to -14 LUFS and trim silences > 0.4s
-ffmpeg -y -i cleaned/voice_48k.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11" voice_master.wav
+ffmpeg -y -i input_audio -ar 48000 -ac 1 -c:a pcm_s16le vo_48k.wav
+deepFilter vo_48k.wav -o cleaned/
+# Writes cleaned/vo_48k_DeepFilterNet3.wav -> presence EQ + compression -> mix crisp 75Hz-6.8kHz foley + auto-ducked 112 BPM soundtrack
+# Pre-mix to ONE stereo mix_master.wav via two-pass loudnorm (I=-14.0, TP=-1.2, LRA=7.0)
+# Fast audio-only remux onto an approved video stream (zero re-render!):
+ffmpeg -y -i approved_video.mp4 -i mix_master.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart -shortest output.mp4
 ```
 
 ### Remotion / 3D WebGL & HyperFrames

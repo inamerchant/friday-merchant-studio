@@ -1,4 +1,4 @@
-# Packages, Toolkits & Dependencies (`v1.0.0`)
+# Packages, Toolkits & Dependencies (`v1.1.0`)
 
 Complete inventory of every **release package**, **system binary**, **npm/Node package**, **Python `pip` package**, **companion open-source repository**, and **optional MCP server** used with **Friday Merchant Studio**.
 
@@ -11,7 +11,7 @@ Complete inventory of every **release package**, **system binary**, **npm/Node p
 | Artifact | Download / Install | Notes |
 | :--- | :--- | :--- |
 | **`friday-merchant-studio` skill** | `npx skills add inamerchant/friday-merchant-studio` | Primary install method for Claude Code, Antigravity, Codex, Cursor, Windsurf, Gemini CLI & compatible agents. |
-| **`friday-merchant-studio-v1.0.0.zip`** | [GitHub Releases](https://github.com/inamerchant/friday-merchant-studio/releases/latest) | Self-contained portable package containing `.agents/skills/friday-merchant-studio/`, `AGENTS.md`, `.claude-plugin/plugin.json`, `docs/`, `mcp_config.example.json`, `VERSION`, `CHANGELOG.md`, and `LICENSE`. |
+| **`friday-merchant-studio-v1.1.0.zip`** | [GitHub Releases](https://github.com/inamerchant/friday-merchant-studio/releases/latest) | Self-contained portable package containing `.agents/skills/friday-merchant-studio/` (incl. `foley_audio_toolkit.py` & `audio-foley-and-voice.md`), `AGENTS.md`, `.claude-plugin/plugin.json`, `docs/`, `mcp_config.example.json`, `VERSION`, `CHANGELOG.md`, and `LICENSE`. |
 | **`SHA256SUMS.txt`** | Attached to every GitHub Release | Checksum verification file for release integrity. |
 
 ---
@@ -50,7 +50,8 @@ Complete inventory of every **release package**, **system binary**, **npm/Node p
 | Package | Required / Optional | CLI / Import | Role |
 | :--- | :--- | :--- | :--- |
 | `yt-dlp` | Recommended | `yt-dlp` | Temporary download of reference Instagram Reels, YouTube & Shorts inside `scripts/analyze_url.py` |
-| `deepfilternet` | Mandatory for VO | `deepFilter` | Neural 48kHz voice noise removal before `-14 LUFS` normalization |
+| `deepfilternet` | Mandatory for VO | `deepFilter` | Neural 48kHz voice noise removal (`*_DeepFilterNet3.wav`) before `-14.0 LUFS` mastering |
+| `edge-tts` | Optional (offline TTS fallback) | `edge_tts` | Neural Hinglish/Hindi fallback voices (`hi-IN-SwaraNeural`, `en-IN-NeerjaExpressiveNeural`, `hi-IN-MadhurNeural`) |
 | `rembg` | Recommended | `import rembg` | Local background-removal cutouts for depth-sandwich compositing |
 | `onnxruntime` | With `rembg` | `import onnxruntime` | CPU inference runtime for `rembg` |
 | `Pillow` | Recommended | `import PIL` | Color grading, duotones, framing, and image prep |
@@ -84,7 +85,7 @@ Complete inventory of every **release package**, **system binary**, **npm/Node p
 | **Canva MCP** | `https://mcp.canva.com/mcp` | 9:16 Reels covers, thumbnails & carousels | Yes (OAuth) |
 | **Tavily MCP** | Plugin / `TAVILY_API_KEY` | Live web search & trend research | Yes (`TAVILY_API_KEY`) |
 | **ChatCut Desktop MCP** | Local desktop app MCP | Editable multi-track timelines & XML/DRP export | Local app |
-| **Gemini API CLI** *(optional)* | `gemini-api` | Optional TTS, music bed (`-22 dB`), image & word-level transcription | Yes (`gemini-api auth login`) |
+| **Gemini API CLI** *(optional)* | `gemini-api` | Single-take energetic Hinglish female TTS (`gemini-3.8-flash-lite-tts`, `en-in-commercial-2`), optional music, image & timestamp analysis/transcription | Yes (`gemini-api auth login` or `GEMINI_API_KEY`) |
 
 > **Cost Guardrail:** Never invoke paid cloud video generation (Runway, Kling, `gemini-api video`, etc.) without explicit user approval. Default to 100% free local CPU/WebGL rendering.
 

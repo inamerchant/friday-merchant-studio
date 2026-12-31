@@ -226,8 +226,10 @@ See [**`CHANGELOG.md`**](./CHANGELOG.md) for full details and [**`docs/RELEASING
 
 ## Creator, Partner & Community
 
-**Co-Admin & Creator:** **Nooraalam Merchant** ([`@inamerchant`](https://github.com/inamerchant)) · [FyntiriX](https://fyntirix.com)
-**Co-Admin & Core Partner:** **Md Zahid** ([`@infy-z`](https://github.com/infy-z)) — Senior AI Engineer (Generative & Agentic AI) · Full-Stack Developer · SDET
+- **Co-Admin & Creator:** **Nooraalam Merchant** ([`@inamerchant`](https://github.com/inamerchant)) · [FyntiriX](https://fyntirix.com)
+- **Co-Admin & Core Partner:** **Md Zahid** ([`@infy-z`](https://github.com/infy-z)) — Senior AI Engineer (Generative & Agentic AI) · Full-Stack Developer · SDET
+
+### Creator Channels
 
 - **Photography & Visual Storytelling:** [`@mdcreativepx.in`](https://www.instagram.com/mdcreativepx.in/)
 - **Shayari & Storytelling:** [`@iamnmerchant`](https://www.instagram.com/iamnmerchant/)

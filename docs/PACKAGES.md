@@ -1,4 +1,4 @@
-# Packages, Toolkits & Dependencies (`v1.1.0`)
+# Packages, Toolkits & Dependencies (`v1.2.0`)
 
 Complete inventory of every **release package**, **system binary**, **npm/Node package**, **Python `pip` package**, **companion open-source repository**, and **optional MCP server** used with **Friday Merchant Studio**.
 
@@ -11,7 +11,7 @@ Complete inventory of every **release package**, **system binary**, **npm/Node p
 | Artifact | Download / Install | Notes |
 | :--- | :--- | :--- |
 | **`friday-merchant-studio` skill** | `npx skills add inamerchant/friday-merchant-studio` | Primary install method for Claude Code, Antigravity, Codex, Cursor, Windsurf, Gemini CLI & compatible agents. |
-| **`friday-merchant-studio-v1.1.0.zip`** | [GitHub Releases](https://github.com/inamerchant/friday-merchant-studio/releases/latest) | Self-contained portable package containing `.agents/skills/friday-merchant-studio/` (incl. `foley_audio_toolkit.py` & `audio-foley-and-voice.md`), `AGENTS.md`, `.claude-plugin/plugin.json`, `docs/`, `mcp_config.example.json`, `VERSION`, `CHANGELOG.md`, and `LICENSE`. |
+| **`friday-merchant-studio-v1.2.0.zip`** | [GitHub Releases](https://github.com/inamerchant/friday-merchant-studio/releases/latest) | Self-contained portable package containing `.agents/skills/friday-merchant-studio/` (incl. `connected-ecosystems.md`, `tight_cut_analyzer.py`, `foley_audio_toolkit.py` & `audio-foley-and-voice.md`), `AGENTS.md`, `.claude-plugin/plugin.json`, `docs/`, `mcp_config.example.json`, `VERSION`, `CHANGELOG.md`, and `LICENSE`. |
 | **`SHA256SUMS.txt`** | Attached to every GitHub Release | Checksum verification file for release integrity. |
 
 ---
@@ -71,6 +71,11 @@ Complete inventory of every **release package**, **system binary**, **npm/Node p
 | [`riponcm/CharAI`](https://github.com/riponcm/CharAI) | Apache-2.0 AND CC-BY-4.0 | `git clone https://github.com/riponcm/CharAI tools/CharAI` | Deterministic Node-only 2D cartoon character & lip-sync engine (zero GPU) |
 | [`assafelovic/gpt-researcher`](https://github.com/assafelovic/gpt-researcher) | Check upstream repo | `pip install gpt-researcher` | Autonomous web/local deep research agent for Step 0 trend & fact briefs |
 | [`vercel-labs/skills`](https://github.com/vercel-labs/skills) | Check upstream repo | `npx skills` | Open CLI to install & lock agent skills across coding agents |
+| [`lemomo-ai/lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) | Code: MIT · Docs: CC BY-NC 4.0 | Sparse clone / upstream plugin | **99 code-rendered film styles** routed by family via `connected-ecosystems.md` |
+| [`Leonxlnx/cinetic`](https://github.com/Leonxlnx/cinetic) | **MIT** | Copy `skills/cinetic` & `skills/cinetic-studio` | Launch film & visual article direction (`BRIEF`→`BEATS`, Join Test, Polish Loop, Remotion kit) |
+| [`mareFernando03/reels-factory`](https://github.com/mareFernando03/reels-factory) | **MIT** | Restructured into `reel-factory-editor` | Beat-accurate HyperFrames editing, face-aware titles & QA rubric |
+| [`ashkanRmk/reel-factory`](https://github.com/ashkanRmk/reel-factory) | **MIT** | Restructured into `reel-factory-editor` | Multi-role editorial orchestration, `>=85/100` critique gate & repackage-only updates |
+| [`dariusmora468/reel-editor-skill`](https://github.com/dariusmora468/reel-editor-skill) | **MIT** | Restructured into `tight_cut_analyzer.py` | 10 ms RMS tight jump-cutting, last-good-take selection & B-roll lead timing |
 
 *All companion tools remain governed by their own respective upstream licenses.*
 

@@ -1,4 +1,4 @@
-# Setup Guide — Friday Merchant Studio (`v1.1.0`)
+# Setup Guide — Friday Merchant Studio (`v1.2.0`)
 
 Complete, copy-paste setup instructions for running **Friday Merchant Studio** across **every major AI coding agent and chat platform**, plus local media prerequisites and verification steps.
 
@@ -89,9 +89,10 @@ OpenAI Codex automatically reads the root [`../AGENTS.md`](../AGENTS.md), which 
 
 ChatGPT doesn't run `npx skills add` inside the web app, so use the **portable release bundle** for the cleanest experience:
 
-1. Download **`friday-merchant-studio-v1.1.0.zip`** from the [Latest GitHub Release](https://github.com/inamerchant/friday-merchant-studio/releases/latest) and extract it (or download `SKILL.md` + `references/**/*.md`).
+1. Download **`friday-merchant-studio-v1.2.0.zip`** from the [Latest GitHub Release](https://github.com/inamerchant/friday-merchant-studio/releases/latest) and extract it (or download `SKILL.md` + `references/**/*.md`).
 2. In **ChatGPT Projects** (or a **Custom GPT** → *Configure → Knowledge*), upload:
    - `.agents/skills/friday-merchant-studio/SKILL.md`
+   - `.agents/skills/friday-merchant-studio/references/connected-ecosystems.md`
    - `.agents/skills/friday-merchant-studio/references/audio-foley-and-voice.md`
    - `.agents/skills/friday-merchant-studio/references/blueprints/antigravity-motion-grammar.md`
    - `.agents/skills/friday-merchant-studio/references/blueprints/antigravity-ref-1.md`
@@ -168,10 +169,10 @@ Or copy `.agents/skills/friday-merchant-studio/` into that tool's skills folder 
 ### Manual / Offline Release ZIP Install
 
 1. Go to [**Releases**](https://github.com/inamerchant/friday-merchant-studio/releases/latest).
-2. Download `friday-merchant-studio-v1.1.0.zip` and `SHA256SUMS.txt`.
+2. Download `friday-merchant-studio-v1.2.0.zip` and `SHA256SUMS.txt`.
 3. Verify checksum:
    - **macOS / Linux:** `sha256sum -c SHA256SUMS.txt` (or `shasum -a 256 -c SHA256SUMS.txt`)
-   - **Windows PowerShell:** `Get-FileHash friday-merchant-studio-v1.1.0.zip -Algorithm SHA256`
+   - **Windows PowerShell:** `Get-FileHash friday-merchant-studio-v1.2.0.zip -Algorithm SHA256`
 4. Extract and copy `.agents/skills/friday-merchant-studio/` into your agent's skills directory.
 
 ---
@@ -261,6 +262,18 @@ npx skills add imMamdouhaboammar/motion-graphics-skills
 
 # Local 2D cartoon animation & lip-sync engine (CharAI)
 git clone https://github.com/riponcm/CharAI tools/CharAI
+
+# Connected Launch Direction & 99 Film Style Ecosystems (see references/connected-ecosystems.md)
+# Cinetic & Cinetic Studio (MIT — Launch Film Direction)
+git clone --depth 1 --filter=blob:none --no-checkout https://github.com/Leonxlnx/cinetic.git
+# Copy skills/cinetic and skills/cinetic-studio into .agents/skills/
+
+# Lemo-Opuscar (Code: MIT / Docs: CC BY-NC 4.0 — 99 Code-Rendered Film Styles)
+git clone --depth 1 --filter=blob:none --no-checkout https://github.com/lemomo-ai/lemo-opuscar.git
+# Install plugin/skills/lemo-opuscar into .agents/skills/ (run upstream setup.sh when needed)
+
+# Tight jump-cut analyzer (included built-in — 10 ms RMS envelope, click-free fades)
+python .agents/skills/friday-merchant-studio/scripts/tight_cut_analyzer.py voice_48k.wav --out cuts.json
 ```
 
 ---

@@ -15,9 +15,52 @@
 
 **Works With:** `Claude Code` · `Antigravity` · `OpenAI Codex` · `ChatGPT` · `Cursor` · `Windsurf` · `Gemini CLI` · `GitHub Copilot` · `OpenCode` · `Cline / Roo Code`
 
-[**Quick Start**](#-quick-start) · [**Setup Guide**](./docs/SETUP.md) · [**All Packages**](./docs/PACKAGES.md) · [**Releases (`v1.1.0`)**](https://github.com/inamerchant/friday-merchant-studio/releases) · [**Changelog**](./CHANGELOG.md) · [**Demo Preview**](#-demo-preview)
+[**Quick Start**](#-quick-start) · [**How It Works**](#-how-the-studio-works-end-to-end) · [**Connected Ecosystems**](#-connected-film-direction--editing-ecosystems-v120) · [**Setup Guide**](./docs/SETUP.md) · [**All Packages**](./docs/PACKAGES.md) · [**Releases (`v1.2.0`)**](https://github.com/inamerchant/friday-merchant-studio/releases) · [**Changelog**](./CHANGELOG.md)
 
 </div>
+
+---
+
+## Complete Capabilities — What Friday Merchant Studio Can Do
+
+| Capability | What It Does | Powered By |
+| :--- | :--- | :--- |
+| **Auto-Routing Creative Director** | Reads your brief (topic, URL, raw video, or photos) and automatically selects the right style, direction rules, editing workflow, renderer, and audio stack. | `SKILL.md` §5 + [`connected-ecosystems.md`](./.agents/skills/friday-merchant-studio/references/connected-ecosystems.md) |
+| **Reference-to-Blueprint Analyzer** | Downloads an Instagram Reel / YouTube / Short temporarily, extracts up to 15 keyframes + scene-cut/audio metadata, saves a Markdown blueprint, and deletes temp MP4s immediately. | `scripts/analyze_url.py` (`yt-dlp` + `ffmpeg`) |
+| **Autonomous Research & Fact Check** | Researches live Reels pacing trends, hooks, and verified facts/dates/sources (`facts.md`) before scripting. | **Tavily** MCP + `gpt-researcher` |
+| **7 Formats + 99 Film Style Families** | Core story modes (`beat-dump`, `poetic-hinglish`, `raw-to-final`, `editorial-3d`, `scrapbook-recap`, `charai`, `paper-cut-vox`) plus smart routing across **99 code-rendered film styles**. | [`lemomo-ai/lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) *(taxonomy routed)* |
+| **Launch Film Direction** | Connected story arcs, signature motif, smooth exponential motion (no dead holds/linear ramps/shakes), mandatory **Join Test**, `output-big` phone UI, and 2-pass polish loop. | [`Leonxlnx/cinetic`](https://github.com/Leonxlnx/cinetic) *(MIT)* |
+| **Raw Video Tight-Cutting & Editing** | Transcribe once, hook promotion, last-good-take selection, **10 ms RMS jump-cutting** (`tight_cut_analyzer.py`), face-aware captions (`face >= 65%`), `>=85/100` critique gate, and cover repackaging without re-rendering video. | Restructured MIT synthesis (`reels-factory` + `reel-factory` + `reel-editor`) |
+| **Energetic Hinglish Voiceover** | Single-take everyday conversational Hinglish female VO (`en-in-commercial-2`, `gemini-3.8-flash-lite-tts`), clean **Roman Hinglish** captions (`<= 0.15 s` sync), and `edge-tts` offline fallbacks. | `gemini-api tts` / `edge-tts` |
+| **Tactile SFX, Soundtrack & `-14 LUFS`** | 48 kHz DeepFilterNet denoise, **14 crisp SFX generators** (paper, text-write, marker, eye blinks, pops, ratchet ticks, stamps, discovery chime) on a `75 Hz–6.8 kHz` bus, auto-ducked **112 BPM curiosity soundtrack**, and **two-pass `-14.0 LUFS`** single-track master. | `scripts/foley_audio_toolkit.py` + DeepFilterNet + FFmpeg |
+| **100% Free Local CPU/WebGL Render** | Zero paid video credits. Fast HTML/SVG/GSAP/Canvas (**HyperFrames** with pre-baked `grain.png`), **Remotion** (`@remotion/three`, `gl: "angle"`), **CharAI** 2D cartoons, and **2 s lossless `-c:v copy` audio remux**. | HyperFrames · Remotion · CharAI · `rembg` · `Pillow` |
+| **Editability & Blocking QA Gate** | Editable `config.json` + ChatCut separated stems (`vo`, `sfx`, `bgm`, `mix`, `timings.json`), 100% caption proofread, `<= 0.15 s` sync check, 5-keyframe 9:16 safe-zone audit, and **video-link-first delivery**. | `hyperframes check/snapshot` · `ffprobe` · `ebur128` |
+
+---
+
+## Connected Film, Direction & Editing Ecosystems (`v1.2.0`)
+
+Friday Merchant Studio connects **four major production ecosystems** so you never have to choose tools manually:
+
+| Ecosystem | Upstream Repo | License | Role in the Studio |
+| :--- | :--- | :--- | :--- |
+| **HyperFrames** | Local CLI (`hyperframes`) | Upstream | Primary deterministic HTML/CSS/SVG/GSAP/Canvas renderer (single `<audio id="audio-mix">`, pre-baked `grain.png`, fast CPU rendering). |
+| **Lemo-Opuscar** *(99 Film Styles)* | [`lemomo-ai/lemo-opuscar`](https://github.com/lemomo-ai/lemo-opuscar) | Code: MIT · Docs: CC BY-NC 4.0 | Style universe of 99 code-rendered aesthetics organized into 7 routing families *(docs credited to Lemomo / LemoLab; not vendored verbatim)*. |
+| **Cinetic & Cinetic Studio** | [`Leonxlnx/cinetic`](https://github.com/Leonxlnx/cinetic) | **MIT** | Launch film & visual article director's framework (9 quality laws, `BRIEF`→`BEATS`, Join Test, Polish Loop, smooth motion kit). |
+| **Reel Factory Editor** | Synthesized from [`mareFernando03/reels-factory`](https://github.com/mareFernando03/reels-factory), [`ashkanRmk/reel-factory`](https://github.com/ashkanRmk/reel-factory), [`dariusmora468/reel-editor-skill`](https://github.com/dariusmora468/reel-editor-skill) | **MIT** | Raw footage → tight edited 9:16 Reels (10 ms RMS jump-cuts via `scripts/tight_cut_analyzer.py`, face-aware placement, beat-accurate cuts, `>=85/100` critique rubric). |
+
+> See full routing rules, all 99 style slugs, and setup commands in [**`references/connected-ecosystems.md`**](./.agents/skills/friday-merchant-studio/references/connected-ecosystems.md).
+
+---
+
+## How the Studio Works End-to-End
+
+1. **Brief / Input:** Drop a topic idea, reference URL, raw talking-head recording, or curated photo folder.
+2. **Research & Automatic Routing:** Runs Step 0 research (Tavily + `gpt-researcher`) and URL blueprint extraction (if supplied), then automatically selects the right **story format**, **Lemo style family**, **Cinetic launch rules**, or **Reel Factory editing pipeline**.
+3. **Script, Storyboard & Tight Cuts:** Writes `facts.md` (with verified sources), a frame-exact beat sheet (`0–2 s` hook → core beats → payoff → loop), and runs `scripts/tight_cut_analyzer.py` on raw speech (`0.05 s` pre-roll, `0.07 s` tail, pauses `>= 0.14 s` → `0.12 s`, click-free `10 ms / 40 ms` fades).
+4. **Audio Synthesis, Micro-Foley & Mastering:** Generates single-take everyday Hinglish female VO (or cleans raw speech) with DeepFilterNet 48 kHz, layers crisp paper/text/animation micro-foley + auto-ducked 112 BPM curiosity soundtrack (`--no-bgm` supported for IG trending audio), and runs two-pass FFmpeg `loudnorm` to **`-14.0 LUFS / -1.2 dBTP`** into a single stereo `mix_master.wav`.
+5. **Deterministic Local Render:** Renders `1080×1920` MP4 locally via **HyperFrames**, **Remotion**, or **CharAI** using offline fonts and pre-baked grain textures (audio-only changes remux losslessly in ~2 s via `-c:v copy`).
+6. **Blocking QA Gate & Delivery:** Proofs every Roman Hinglish caption, audits sync (`<= 0.15 s`), inspects 5+ keyframes in the 9:16 safe zone, verifies final MP4 loudness (`ebur128`), exports editable `config.json` + ChatCut stems, and puts the **clickable video link right at the top** of the delivery.
 
 ---
 
@@ -116,7 +159,7 @@ npx skills add inamerchant/friday-merchant-studio
 npx skills add inamerchant/friday-merchant-studio -g
 ```
 
-> Or download the portable release bundle **`friday-merchant-studio-v1.1.0.zip`** (with `SHA256SUMS.txt`) from the [**Latest GitHub Release**](https://github.com/inamerchant/friday-merchant-studio/releases/latest) — ideal for **ChatGPT**, offline setups, or manual folder installs.
+> Or download the portable release bundle **`friday-merchant-studio-v1.2.0.zip`** (with `SHA256SUMS.txt`) from the [**Latest GitHub Release**](https://github.com/inamerchant/friday-merchant-studio/releases/latest) — ideal for **ChatGPT**, offline setups, or manual folder installs.
 
 ### 2. Run the Reference Blueprint Analyzer *(Optional)*
 
@@ -147,7 +190,7 @@ Every required binary, npm package, Python library, companion open-source repo, 
 
 | Layer | Packages / Toolkits | Role |
 | :--- | :--- | :--- |
-| **Skill Package** | `inamerchant/friday-merchant-studio` · Release `.zip` | Canonical `SKILL.md`, blueprints, `analyze_url.py` & `foley_audio_toolkit.py` |
+| **Skill Package** | `inamerchant/friday-merchant-studio` · Release `.zip` | Canonical `SKILL.md`, blueprints, `analyze_url.py`, `foley_audio_toolkit.py` & `tight_cut_analyzer.py` |
 | **Core Runtimes** | `Node.js` (20+/22+ LTS) · `Python` (3.10+) · `ffmpeg` / `ffprobe` | Local rendering, scripting & media inspection |
 | **Video & 3D** | `remotion` · `@remotion/cli` · `@remotion/three` · `@react-three/fiber` · `three` · `hyperframes` | 2D / 2.5D / 3D WebGL local CPU rendering |
 | **Audio & Vision** | `deepfilternet` (`deepFilter`) · `rembg` · `onnxruntime` · `Pillow` · `yt-dlp` | 48kHz denoising, `-14 LUFS` mastering, cutouts & reference analysis |
@@ -164,13 +207,15 @@ Every required binary, npm package, Python library, companion open-source repo, 
 ```text
 friday-merchant-studio/
 ├── .agents/skills/friday-merchant-studio/
-│   ├── SKILL.md                          # Canonical skill specification (v1.1.0)
+│   ├── SKILL.md                          # Canonical master router specification (v1.2.0)
 │   ├── references/
 │   │   ├── audio-foley-and-voice.md      # Hinglish TTS, tactile micro-foley & -14.0 LUFS mastering guide
+│   │   ├── connected-ecosystems.md       # HyperFrames, Lemo-Opuscar (99 styles), Cinetic & Reel Factory router
 │   │   └── blueprints/                   # Antigravity motion grammar & 3 reference blueprints
 │   └── scripts/
 │       ├── analyze_url.py                # yt-dlp + FFmpeg Link-to-Style-Blueprint analyzer
-│       └── foley_audio_toolkit.py        # 14 SFX generators, Vox soundtrack & two-pass loudnorm helper
+│       ├── foley_audio_toolkit.py        # 14 SFX generators, Vox soundtrack & two-pass loudnorm helper
+│       └── tight_cut_analyzer.py         # 10 ms RMS tight jump-cut analyzer + click-free FFmpeg filter
 ├── .claude-plugin/plugin.json            # Claude Code plugin manifest
 ├── .github/
 │   ├── ISSUE_TEMPLATE/                   # Bug & feature/format request forms
@@ -191,12 +236,12 @@ friday-merchant-studio/
 │   ├── validate_repo.py                  # Repo, link, version & secret/PII scanner
 │   └── package_release.py                # Deterministic release ZIP + SHA-256 generator
 ├── AGENTS.md                             # Universal agent router (Codex, Copilot, OpenCode, etc.)
-├── CHANGELOG.md                          # Keep a Changelog history (v0.1.0 → v1.1.0)
+├── CHANGELOG.md                          # Keep a Changelog history (v0.1.0 → v1.2.0)
 ├── CODE_OF_CONDUCT.md                    # Community standards
 ├── CONTRIBUTING.md                       # Contribution & blueprint guide
 ├── LICENSE                               # MIT License
 ├── SECURITY.md                           # Security & zero-secret policy
-├── VERSION                               # Single source of truth version (1.1.0)
+├── VERSION                               # Single source of truth version (1.2.0)
 └── mcp_config.example.json               # Sanitized MCP server endpoints (zero secrets)
 ```
 
@@ -208,7 +253,8 @@ Every meaningful upgrade publishes a **new Semantic Version GitHub Release** (`v
 
 | Version | Date | Release Notes & Highlights |
 | :--- | :--- | :--- |
-| [**`v1.1.0`**](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.1.0) *(Latest)* | 2027-01-01 | Mode 7 `paper-cut-vox`, single-take energetic Hinglish female VO (`en-in-commercial-2`), `foley_audio_toolkit.py` (14 tactile paper/text/animation SFX + 112 BPM curiosity soundtrack), two-pass `-14.0 LUFS` single-track master, fast `-c:v copy` audio remux & video-link-first delivery. |
+| [**`v1.2.0`**](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.2.0) *(Latest)* | 2027-01-01 | Connected **Lemo-Opuscar (99 film styles)**, **Cinetic & Cinetic Studio** launch film direction, and **Reel Factory Editor** (`tight_cut_analyzer.py` 10 ms RMS cuts + `>=85/100` rubric) via Master Auto-Router (`connected-ecosystems.md`) + full capability/workflow docs. |
+| [`v1.1.0`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.1.0) | 2027-01-01 | Mode 7 `paper-cut-vox`, single-take energetic Hinglish female VO (`en-in-commercial-2`), `foley_audio_toolkit.py` (14 tactile paper/text/animation SFX + 112 BPM curiosity soundtrack), two-pass `-14.0 LUFS` single-track master, fast `-c:v copy` audio remux & video-link-first delivery. |
 | [`v1.0.0`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.0.0) | 2027-01-01 | Universal agent support (Claude Code, Antigravity, Codex, ChatGPT, Cursor & more), hero redesign, `docs/SETUP.md`, `docs/PACKAGES.md`, `docs/RELEASING.md`, CI + automated release ZIP pipeline. |
 | [`v0.3.0`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.3.0) | 2026-12-31 | 6 format-first modes, `scripts/analyze_url.py`, `antigravity-motion-grammar` blueprints, Tavily + `gpt-researcher`, Roman Hinglish subtitles, blocking QA Gate *(legacy draft `v3.1`)*. |
 | [`v0.2.1`](https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.2.1) | 2026-12-30 | Added 3D WebGL UI motion mode with `@remotion/three` *(legacy draft `v2.1`)*. |

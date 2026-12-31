@@ -1,9 +1,9 @@
 ---
 name: friday-merchant-studio
-description: Visual Storytelling & Reference-Driven Studio (v1.1.0) for Nooraalam Merchant (@mdcreativepx.in / @iamnmerchant / merchanox). Compatible with Claude Code, Antigravity, OpenAI Codex, ChatGPT, Cursor, Windsurf, Gemini CLI, and more. Combines yt-dlp + FFmpeg reference blueprint extraction, autonomous Tavily + gpt-researcher trend research, 7 non-repetitive story formats (beat-dump, poetic-hinglish, raw-to-final, editorial-3d, scrapbook-recap, charai, paper-cut-vox), energetic conversational Hinglish female voiceover (gemini-3.8-flash-lite-tts en-in-commercial-2, single-take), Roman Hinglish subtitles, DeepFilterNet 48kHz + crisp tactile micro-foley SFX + auto-ducked science soundtrack mastered two-pass to -14.0 LUFS, 100% free local CPU/WebGL rendering, ChatCut tracks + config.json, video-link-first delivery, and a blocking Pre-Render QA Gate.
+description: Visual Storytelling & Reference-Driven Studio (v1.2.0) — Unified Master Router for Nooraalam Merchant (@mdcreativepx.in / @iamnmerchant / merchanox). Connects HyperFrames, Lemo-Opuscar (99 code-rendered film styles), Cinetic & Cinetic Studio (launch film direction), Reel Factory Editor (10 ms RMS tight cutting, face-aware HyperFrames edits & >=85 critique rubric), Remotion, and CharAI — plus 7+ non-repetitive story formats, single-take energetic Hinglish female VO (gemini-3.8-flash-lite-tts en-in-commercial-2), crisp tactile micro-foley SFX + auto-ducked science soundtrack (-14.0 LUFS two-pass), video-link-first delivery, and blocking Pre-Render QA Gate.
 ---
 
-# Friday Merchant Studio — Visual Storytelling & Reference-Driven Studio (v1.1.0)
+# Friday Merchant Studio — Visual Storytelling & Reference-Driven Studio (v1.2.0)
 
 > **Cross-Platform Release:** Runs on **Claude Code**, **Antigravity**, **OpenAI Codex CLI**, **ChatGPT** (Projects / Custom GPTs), **Cursor**, **Windsurf**, **Gemini CLI**, **GitHub Copilot**, **OpenCode**, **Cline / Roo Code**, and any Agent Skills-compatible assistant.
 
@@ -111,15 +111,21 @@ Apply these verified techniques from `references/blueprints/antigravity-motion-g
 
 ---
 
-## 5. Tool Routing & Connected Open-Source Toolkits (CPU / Free Local Stack)
-- **Zero-footage / Motion Graphics & 3D WebGL:** Use **Remotion** (`@remotion/three` with `gl: "angle"` for 3D) or **HyperFrames** (`npx hyperframes`), paired with `rembg` (`onnxruntime`) cutouts and `Pillow` color-grading/grain treatments.
+## 5. Unified Tool Routing & Connected Ecosystems (Master Auto-Router — CPU / Free Local Stack)
+> Full taxonomy, 99-style index, Cinetic launch direction laws, and Reel Factory editing rules live in **`references/connected-ecosystems.md`**.
+
+**Automatic Decision Router (pick automatically before coding):**
+- **Raw talking-head / podcast / multi-take video → `reel-factory-editor`:** Transcribe once → promote strongest hook & keep last good take (speaker meaning sacred) → run `scripts/tight_cut_analyzer.py` (10 ms RMS envelope, `0.05 s` pre-roll, `0.07 s` tail, pauses `>= 0.14 s` → `0.12 s`, `10 ms / 40 ms` click-free fades, max gap `<= 0.25 s`) → face-aware captions/titles (`face >= 65%`, IG safe zone `y: 250..1500`, right column `x < 930`) → visuals land `0.1–0.2 s` before named word → `>= 85/100` pre-render critique rubric → cover/caption changes repackage-only (zero video re-render!).
+- **Product launch / SaaS / app demo / feature update / visual article → `cinetic` / `cinetic-studio` (MIT):** `BRIEF.md` + `BEATS.md` connected story → one world & signature motif → smooth exponential motion (never linear/dead holds/shakes) → `Join Test` across every cut → `output-big` phone-readable UI → 2-pass motion + polish loop → clean lockup (`<= 2.5 s`).
+- **Artistic / historical / illustrated / documentary zero-footage film → `lemo-opuscar` (99 film styles in 7 families):** Route by style slug (Editorial/Paper, Documentary/Science, Painterly, Retro/Analog, 3D/Diorama, Motion/UI, Toon/Comics — full list in `references/connected-ecosystems.md`, respecting upstream CC BY-NC 4.0 docs license & LemoLab credit), or **Mode 7 `paper-cut-vox`** for science explainers.
+- **Zero-footage / Motion Graphics & 3D WebGL:** Use **HyperFrames** (primary HTML/SVG/GSAP/Canvas engine — single `<audio id="audio-mix">`, pre-baked `grain.png`, comma-separated `snapshot --at`) or **Remotion** (`@remotion/three` with `gl: "angle"` for 3D, `useCurrentFrame()` only).
 - **`motion-graphics-skills` (HyperFrames + GSAP + Three.js):** 64 specialist skills in `.agents/skills/` (including `motion-director`, `motion-design`, `canonical-motion-moves`, `title-sequence-3d`, `liquid-glass-25d`, `beat-sheet-director`, `safe-zone-qa`, `vox-explainer`, `paper-cut-motion`, `sfx-picker`, `gsap-*`) for kinetic typography, 2D/2.5D/3D sequences, and HyperFrames rendering.
 - **`CharAI` (`tools/CharAI`, skill `charai`):** Local Node-only 2D character animation & lip-sync engine (`puppeteer-core` + Chrome/Edge + `ffmpeg`, zero GPU).
 - **`gpt-researcher` + Tavily (`tools/gpt-researcher/run_research.py` + `.venv-researcher`):** Autonomous multi-source research alongside `tavily_search` / `tavily_research`, reading `GEMINI_API_KEY` and `TAVILY_API_KEY` from env vars only (DuckDuckGo fallback if `TAVILY_API_KEY` is unset in shell).
 - **Raw Footage / Timeline Editing:** Use **ChatCut Desktop** MCP server for real multi-track timelines (`export` 1080p MP4 locally or XML/DRP).
 - **Covers, Thumbnails & Carousels:** Use **Canva** MCP (`canva_canva` / `canva`).
 - **Free Stock & Vectors:** Use `pexafy` for stock photos and `lottiefiles` for vector accents.
-- **Optional Gemini API CLI (`gemini-api` when authenticated):** `tts`/`voices`, `music` (`-22 dB` bed), `image` (when stock lacks a match), `transcribe` (word timestamps). *Never* call paid video generation (`gemini-api video`, Runway, Kling) without explicit user approval.
+- **Optional Gemini API CLI (`gemini-api` when authenticated):** `tts`/`voices` (`gemini-3.8-flash-lite-tts` default), `music`, `image` (when stock lacks a match), `transcribe`/`analyze` (timestamps). *Never* call paid video generation (`gemini-api video`, Runway, Kling) without explicit user approval.
 
 ---
 

@@ -8,6 +8,46 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ---
 
+## [1.2.0] — 2027-01-01
+
+Major architectural upgrade uniting **four open-source video ecosystems** inside **Friday Merchant Studio** — turning it into a single **Master Creative Director & Automatic Router** across **HyperFrames**, **Lemo-Opuscar (99 code-rendered film styles)**, **Cinetic & Cinetic Studio (launch film direction)**, **Reel Factory Editor (short-form editing & tight cutting)**, **Remotion**, and **CharAI**.
+
+### Added in `v1.2.0`
+- **Unified Master Auto-Router (`SKILL.md` §5 & [`.agents/skills/friday-merchant-studio/references/connected-ecosystems.md`](./.agents/skills/friday-merchant-studio/references/connected-ecosystems.md)):** Automatically selects the best visual style, direction system, editing workflow, renderer, and audio stack from any brief (raw footage, photos, product launch, science explainer, stylized short film, or poetic storytelling).
+- **Lemo-Opuscar Integration (`lemomo-ai/lemo-opuscar`, 99 code-rendered film styles):** Organized all **99 upstream film style slugs** into **7 smart routing families** (*Editorial/Paper & Print*, *Documentary/Science & Investigation*, *Painterly & Fine Art*, *Cinema/Retro & Analog*, *3D Worlds/Diorama & Product*, *Motion Graphics/UI*, and *Cartoon/Comics & Games*). License-safe integration: docs remain upstream under **CC BY-NC 4.0** (credited to *Lemo-Opuscar by Lemomo / LemoLab*, never copied verbatim into this MIT repo).
+- **Cinetic & Cinetic Studio Integration (`Leonxlnx/cinetic`, MIT — Launch Film Direction):** Integrates film-grade launch direction into the router: `BRIEF.md` → `BEATS.md` connected story, single world & signature motif, smooth exponential motion (zero linear ramps/dead holds/shakes), mandatory **Join Test** across every cut, `output-big` phone-readable UI, 2-pass motion + polish loop, and restrained lockups (`<= 2.5 s`).
+- **Reel Factory Video Editing Integration (Restructured MIT Synthesis):** Unifies the best capabilities from **`mareFernando03/reels-factory`** (beat-accurate HyperFrames editing, face-aware title/caption placement, QA rubric), **`ashkanRmk/reel-factory`** (multi-role editorial orchestration, sacred speaker meaning, `>=85/100` pre-render critique gate, repackage-only cover/caption updates), and **`dariusmora468/reel-editor-skill`** (10 ms RMS tight cutting, last-good-take selection, B-roll landing `0.1–0.2 s` before named words, exact IG safe zones `y: 250..1500` & `x < 930`).
+- **10 ms RMS Tight Jump-Cut Analyzer ([`.agents/skills/friday-merchant-studio/scripts/tight_cut_analyzer.py`](./.agents/skills/friday-merchant-studio/scripts/tight_cut_analyzer.py)):** Pure Python + NumPy + FFmpeg tool that analyzes denoised speech on a 10 ms RMS envelope (`0.05 s` pre-roll, `0.07 s` tail pad, compresses pauses `>= 0.14 s` → `0.12 s`, `10 ms` fade-in / `40 ms` fade-out, targets max gap `<= 0.25 s`), outputs `cuts.json`, and optionally renders a click-free tightened WAV.
+
+### Complete Feature Summary (Everything Friday Merchant Studio Can Do)
+1. **Reference Reverse-Engineering (`scripts/analyze_url.py`):** Paste an Instagram Reel, YouTube, or Short URL → extracts up to 15 keyframes + scene-cut/audio metadata via `yt-dlp` + FFmpeg → saves a permanent Style Blueprint → auto-deletes temporary MP4s.
+2. **Autonomous Research & Fact Verification:** Combines **Tavily** + **`gpt-researcher`** to pull current Reels trends, pacing hooks, and verified facts/sources (`facts.md` before scripting).
+3. **7 Core Story Format Modes + 99 Lemo Style Families:** `beat-dump`, `poetic-hinglish`, `raw-to-final`, `editorial-3d`, `scrapbook-recap`, `charai` (2D cartoon/lip-sync), and `paper-cut-vox` (12 fps stepped science documentary), plus routing across 99 Lemo-Opuscar film styles.
+4. **Launch Film & Visual Article Direction (Cinetic Rules):** Connected input-to-output story arcs, one signature motif, smooth exponential physics, Join Test, `output-big` mobile readability, and 2-pass polish loop.
+5. **Raw Video & Talking-Head Editing (Reel Factory Rules):** Transcribe once (`faster-whisper`), hook promotion, last-good-take selection, `10 ms` RMS tight jump-cuts (`tight_cut_analyzer.py`), face-aware caption/title placement (`face >= 65%`), `>=85/100` critique rubric, and cover/caption repackaging with zero video re-render.
+6. **Broadcast Voice, Micro-Foley & Soundtrack Audio Engine (`scripts/foley_audio_toolkit.py`):**
+   - Single-take energetic everyday Hinglish female VO (`en-in-commercial-2` via `gemini-3.8-flash-lite-tts` + `edge-tts` fallbacks) and clean **Roman Hinglish** captions (`<= 0.15 s` sync).
+   - 48 kHz **DeepFilterNet** denoising + broadcast presence EQ & compression.
+   - **14 crisp tactile SFX generators** (paper flips/crinkles/card slaps, typewriter/text-write bursts, pen/marker strokes, animation pops, slide whooshes, eye blinks, rising counter ticks, pin snaps, focus-lock chirps, stamp thuds, "Aha!" discovery chime) on a crisp `75 Hz – 6.8 kHz` bus.
+   - Original free **112 BPM Vox-style curiosity soundtrack** (`Dm9 → Bbmaj7 → Fmaj7 → C6`), auto-ducked smoothly under speech (`--no-bgm` / SFX-only also supported for Instagram trending audio).
+   - **Two-pass FFmpeg `loudnorm`** into **one stereo `mix_master.wav`** (`-14.0 LUFS / -1.2 dBTP`), preventing multi-track summing overshoot.
+7. **100% Free Local CPU/WebGL Rendering:** **HyperFrames** (primary HTML/SVG/GSAP/Canvas renderer with pre-baked `grain.png` & offline fonts), **Remotion** (`@remotion/three` with `gl: "angle"`), **CharAI** (Node-only 2D characters), `rembg` cutouts, `Pillow` grading, and **2-second lossless `-c:v copy` audio-only remuxing**.
+8. **Manual Editability & Blocking Pre-Render QA Gate:** Editable `config.json` + ChatCut separated stems (`vo`, `sfx`, `bgm`, `mix`, `timings.json`), 100% caption proofread, `<= 0.15 s` audio-caption sync audit, 5-keyframe 9:16 safe-zone inspection, and **video-link-first delivery**.
+
+### How the Software Works End-to-End
+1. **Brief / Input:** Provide a topic, reference URL, raw talking-head video, or curated photo folder.
+2. **Research & Style Routing:** Runs Step 0 research + URL blueprint extraction (if supplied) and automatically picks the matching format mode, Lemo style family, Cinetic direction laws, or Reel Factory editing pipeline.
+3. **Script, Storyboard & Cuts:** Writes `facts.md` (if educational), frame-exact beat sheet (`0–2 s` hook → beats → payoff → loop), and `tight_cut_analyzer.py` cut list for raw footage.
+4. **Audio Synthesis & Mastering:** Generates single-take Hinglish VO (or cleans raw speech) via DeepFilterNet 48 kHz, layers tactile paper/text/animation SFX + ducked soundtrack, and masters two-pass to **`-14.0 LUFS`**.
+5. **Deterministic Local Render:** Builds & previews in **HyperFrames** / **Remotion** / **CharAI** with local fonts and pre-baked grain textures — zero paid cloud video credits.
+6. **QA Gate & Delivery:** Runs caption, sync, safe-zone, and visual checks (fixing defects before final export), exports `config.json` + ChatCut stems, and delivers the clickable video link right at the top.
+
+### Changed
+- Updated `VERSION`, `.claude-plugin/plugin.json`, `SKILL.md`, `README.md`, `docs/SETUP.md`, and `docs/PACKAGES.md` to **`v1.2.0`**.
+- Expanded compatibility & installation instructions for **Cinetic**, **Cinetic Studio**, **Lemo-Opuscar**, and **Reel Factory Editor**.
+
+---
+
 ## [1.1.0] — 2027-01-01
 
 Major audio, voiceover, and documentary explainer upgrade distilled from a live production Reel (`brain-lies-science`), bringing studio-grade tactile sound design, energetic conversational Hinglish narration, and reusable Python foley tooling directly into the skill.
@@ -102,6 +142,7 @@ First stable, production-grade release with full cross-platform agent packaging,
 - **Smart Tool Routing & Optional MCP / Gemini CLI:** Pexafy, LottieFiles, Canva, ChatCut Desktop, and sanitized `mcp_config.example.json`.
 - MIT License and `.gitignore` protecting secrets and local environments.
 
+[1.2.0]: https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.2.0
 [1.1.0]: https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.1.0
 [1.0.0]: https://github.com/inamerchant/friday-merchant-studio/releases/tag/v1.0.0
 [0.3.0]: https://github.com/inamerchant/friday-merchant-studio/releases/tag/v0.3.0
